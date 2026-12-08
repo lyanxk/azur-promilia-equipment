@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>装备图鉴 · 蓝色星原</title>
+  <style>
+    :root {
+      color-scheme: light;
+      /* 蓝色星原：旅谣 — Sunlit Celestial-Fantasy Single Theme */
+      --bg: #f6f9fd;
+      --glass: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.95);
+      --card: #ffffff;
+      --surface: #f2f6fb;
+      --surface-hover: #e7eff9;
+      --border: #dfe7f2;
+      --border-strong: #c5d3e6;
+
+      /* Editorial Ink */
+      --fg: #262a34;
+      --fg-secondary: #4e5668;
+      --muted: #6b7488;
+      --meta: #9099ab;
+
+      /* Signature Accents */
+      --ink-active: #262a34;
+      --ink-active-hover: #191c24;
+      --ink-active-fg: #ffffff;
+
+      --gold: #b89b6a;
+      --gold-deep: #8c6d3b;
+      --gold-bright: #d4b57a;
+      --gold-soft: #fbf6eb;
+      --gold-border: #e2cca2;
+      --icon-bg: radial-gradient(circle at 30% 26%, #fffdf4 0%, #f9ebd0 52%, #ecd5a2 100%);
+      --icon-border: #d4b57a;
+
+      --cyan: #38a3f1;
+      --cyan-deep: #1e7ec8;
+      --cyan-bright: #5cc2ff;
+      --cyan-soft: rgba(56, 163, 241, 0.1);
+      --cyan-border: rgba(56, 163, 241, 0.36);
+      --cyan-glow: rgba(92, 194, 255, 0.46);
+
+      /* Semantic Pills */
+      --set-bg: #fbf6eb;
+      --set-fg: #8a6b39;
+      --set-border: #e2cca2;
+
+      --stat-bg: #f7fafe;
+      --stat-border: #dce5f2;
+      --stat-val: #1f66ad;
+
+      --trait-bg: #f9fafd;
+      --trait-fg: #60687a;
+      --trait-border: #e4e9f2;
+      --trait-base-bg: #eff4fb;
+      --trait-base-fg: #343b4a;
+      --trait-base-border: #cfd9e8;
+
+      --drop-bg: #ebf9f2;
+      --drop-fg: #167950;
+      --drop-border: #aee2c9;
+
+      /* Typography */
+      --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Elevation & Rings */
+      --shadow-sm: 0 2px 10px rgba(34, 48, 74, 0.045);
+      --shadow-pill: 0 8px 28px -8px rgba(34, 48, 74, 0.14), 0 1px 3px rgba(34, 48, 74, 0.05);
+      --shadow-arc: 0 18px 50px -10px rgba(24, 38, 64, 0.22), 0 0 24px -6px rgba(212, 181, 122, 0.35);
+      --shadow-card: 0 2px 10px -2px rgba(34, 48, 74, 0.055), 0 1px 2px rgba(34, 48, 74, 0.03);
+      --shadow-hover: 0 16px 32px -12px rgba(34, 48, 74, 0.14), 0 4px 12px -2px rgba(201, 169, 110, 0.22);
+      --focus-ring: 0 0 0 3px rgba(56, 163, 241, 0.25);
+
+      /* Jewel-Toned Element Tokens (WCAG AA) */
+      --elem-thunder-fg: #6d28d9; --elem-thunder-bg: #f5effe; --elem-thunder-bd: #d8c8fb; --elem-thunder-glow: rgba(124, 58, 237, 0.13);
+      --elem-dark-fg: #4338ca;    --elem-dark-bg: #eef0fe;    --elem-dark-bd: #c8cffb;    --elem-dark-glow: rgba(79, 70, 229, 0.13);
+      --elem-wind-fg: #047857;    --elem-wind-bg: #ecf9f4;    --elem-wind-bd: #b0e6d2;    --elem-wind-glow: rgba(5, 150, 105, 0.13);
+      --elem-fire-fg: #b91c1c;    --elem-fire-bg: #fdf1f1;    --elem-fire-bd: #f7c7c7;    --elem-fire-glow: rgba(220, 38, 38, 0.12);
+      --elem-light-fg: #9a6700;   --elem-light-bg: #fefae8;   --elem-light-bd: #f2dc91;   --elem-light-glow: rgba(217, 158, 12, 0.15);
+      --elem-wood-fg: #15803d;    --elem-wood-bg: #eefbf2;    --elem-wood-bd: #b7e9c5;    --elem-wood-glow: rgba(22, 163, 74, 0.13);
+      --elem-water-fg: #0369a1;   --elem-water-bg: #edf7fe;   --elem-water-bd: #b5ddf7;   --elem-water-glow: rgba(2, 132, 199, 0.14);
+      --elem-earth-fg: #9a3412;   --elem-earth-bg: #fdf4ec;   --elem-earth-bd: #f4cfb0;   --elem-earth-glow: rgba(194, 65, 12, 0.12);
+      --elem-ice-fg: #0e7490;     --elem-ice-bg: #ecfafd;     --elem-ice-bd: #aee6f4;     --elem-ice-glow: rgba(8, 145, 178, 0.14);
+      --elem-none-fg: #525763;    --elem-none-bg: #f2f4f8;    --elem-none-bd: #d6dde8;    --elem-none-glow: rgba(148, 163, 184, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 72% 38% at 50% -6%, rgba(128, 202, 252, 0.34), transparent 68%),
+        radial-gradient(ellipse 46% 30% at 84% 4%, rgba(212, 181, 122, 0.16), transparent 60%),
+        linear-gradient(180deg, #ddeefc 0%, #eff6fd 210px, #f6f9fd 460px);
+      background-attachment: fixed;
+      color: var(--fg);
+      font-size: 13.5px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    /* Subtle Astrolabe Watermark */
+    .stage-watermark {
+      position: fixed;
+      right: -110px;
+      top: -110px;
+      width: 520px;
+      height: 520px;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .astrolabe-spin {
+      transform-origin: 260px 260px;
+      animation: astrolabeRotate 120s linear infinite;
+    }
+    @keyframes astrolabeRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       1. MINIMAL FLOATING TOP SEARCH PILL
+       ============================================================ */
+    .top-pill-dock {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .top-pill {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(197, 211, 230, 0.85);
+      box-shadow: var(--shadow-pill);
+    }
+    .top-pill::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 24px;
+      right: 24px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright) 30%, var(--cyan-bright) 50%, var(--gold-bright) 70%, transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .pill-brand {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-brand .star { color: var(--cyan); font-size: 15px; text-shadow: 0 0 10px var(--cyan-glow); }
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-box { position: relative; flex: 1; min-width: 120px; }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--meta);
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      padding: 6px 28px 6px 30px;
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #search::placeholder { color: var(--meta); }
+    #search:hover { border-color: var(--border-strong); }
+    #search:focus { border-color: var(--cyan); background: #ffffff; box-shadow: var(--focus-ring); }
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--meta);
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+    .search-box.has-value .search-kbd,
+    #search:focus ~ .search-kbd { opacity: 0; }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-hover);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+    .search-clear:hover { background: var(--border-strong); color: var(--fg); }
+
+    .pill-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .icon-btn svg { width: 14px; height: 14px; }
+    .icon-btn:hover { color: var(--fg); background: rgba(255, 255, 255, 0.85); }
+    .icon-btn.active { background: var(--ink-active); color: var(--ink-active-fg); }
+    .csv-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--fg-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .csv-icon-btn svg { width: 14px; height: 14px; }
+    .csv-icon-btn:hover { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-deep); }
+
+    /* ============================================================
+       2. QUARTER-CIRCLE CELESTIAL ASTROLABE FILTER ARCS
+       ============================================================ */
+    .wing-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 37;
+      background: rgba(24, 34, 52, 0.22);
+      backdrop-filter: blur(2px);
+    }
+    .wing-backdrop.show { display: block; }
+
+    /* Generous Corner Hover Trigger Zones */
+    .corner-zone {
+      position: fixed;
+      bottom: 0;
+      width: 124px;
+      height: 124px;
+      z-index: 38;
+      pointer-events: auto;
+    }
+    .corner-zone.left { left: 0; border-radius: 0 100% 0 0; }
+    .corner-zone.right { right: 0; border-radius: 100% 0 0 0; }
+
+    /* Resting Quarter-Circle Corner Handles (104x104) */
+    .arc-handle {
+      position: fixed;
+      bottom: 0;
+      width: 104px;
+      height: 104px;
+      z-index: 39;
+      border: 1.5px solid var(--gold-bright);
+      background: radial-gradient(circle at 0% 100%, rgba(255, 252, 244, 0.96) 0%, rgba(245, 249, 255, 0.92) 70%, rgba(226, 240, 252, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 -4px 24px -4px rgba(34, 48, 74, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .arc-handle.left {
+      left: 0;
+      border-left: none;
+      border-bottom: none;
+      border-radius: 0 100% 0 0;
+      transform-origin: bottom left;
+    }
+    .arc-handle.right {
+      right: 0;
+      border-right: none;
+      border-bottom: none;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(circle at 100% 100%, rgba(255, 252, 244, 0.96) 0%, rgba(245, 249, 255, 0.92) 70%, rgba(226, 240, 252, 0.92) 100%);
+      transform-origin: bottom right;
+    }
+    .arc-handle:hover,
+    .arc-handle.has-active {
+      border-color: var(--cyan);
+      transform: scale(1.05);
+    }
+    .arc-handle.wing-shown {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+    .arc-handle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .arc-handle-content {
+      position: absolute;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 2;
+    }
+    .arc-handle.left .arc-handle-content { left: 12px; align-items: flex-start; }
+    .arc-handle.right .arc-handle-content { right: 12px; align-items: flex-end; }
+    .arc-handle .ah-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .arc-handle .ah-star {
+      font-size: 14px;
+      color: var(--cyan);
+      line-height: 1;
+      text-shadow: 0 0 8px var(--cyan-glow);
+    }
+    .arc-handle .ah-label {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .arc-handle .eh-badge {
+      display: none;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ink-active);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+    }
+    .arc-handle .eh-badge.show { display: inline-flex; }
+
+    /* Expanded Quarter-Circle Astrolabe Filter Sector (520x520 desktop, square = true 90deg arc) */
+    .filter-wing {
+      position: fixed;
+      bottom: 0;
+      width: min(520px, 94vw);
+      height: min(520px, 94vw, 86vh);
+      z-index: 42;
+      background: radial-gradient(circle at 0% 100%, #ffffff 0%, #f9fbff 64%, #eaf4fc 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: var(--shadow-arc);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .filter-wing.left {
+      left: 0;
+      border-left: none;
+      border-bottom: none;
+      border-radius: 0 100% 0 0;
+      transform-origin: bottom left;
+      transform: scale(0.24);
+    }
+    .filter-wing.right {
+      right: 0;
+      border-right: none;
+      border-bottom: none;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(circle at 100% 100%, #ffffff 0%, #f9fbff 64%, #eaf4fc 100%);
+      transform-origin: bottom right;
+      transform: scale(0.24);
+    }
+    .filter-wing.open {
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Decorative Astrolabe Rim SVG inside Expanded Quarter-Circle */
+    .wing-astrolabe-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Inscribed Safe Area (67% x 67% => diagonal 0.947R < R => ZERO clipping by arc!) */
+    .wing-safe {
+      position: absolute;
+      bottom: 0;
+      width: 67%;
+      height: 67%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .filter-wing.left .wing-safe {
+      left: 0;
+      padding: 14px 12px 12px 16px;
+    }
+    .filter-wing.right .wing-safe {
+      right: 0;
+      padding: 14px 16px 12px 12px;
+    }
+
+    /* Compact Tab Bar inside Quarter-Circle */
+    .wing-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      margin-bottom: 11px;
+    }
+    .wtab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .wtab-btn:hover { color: var(--fg); background: rgba(255, 255, 255, 0.7); }
+    .wtab-btn.active {
+      background: var(--ink-active);
+      color: #ffffff;
+    }
+    .wtab-dot {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
+    .wtab-dot.show { display: inline-block; }
+
+    /* Scrollable Pane Area inside Safe Box */
+    .wing-panes {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #d0dbe9 transparent;
+    }
+    .wing-panes::-webkit-scrollbar { width: 4px; }
+    .wing-panes::-webkit-scrollbar-thumb { background: #d0dbe9; border-radius: 999px; }
+    .wing-pane { display: none; }
+    .wing-pane.active { display: block; }
+
+    /* Bottom Inner Hub Bar (Title + Pin + Close) */
+    .wing-hub {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .wing-hub-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: 0.04em;
+    }
+    .wing-hub-title .star { color: var(--cyan); font-size: 12px; }
+    .wing-hub-actions { display: inline-flex; align-items: center; gap: 5px; }
+    .wing-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .wing-mini-btn:hover { background: var(--surface-hover); color: var(--fg); }
+    .wing-mini-btn.pinned { background: var(--ink-active); border-color: var(--ink-active); color: var(--gold-bright); }
+    .wing-mini-btn svg { width: 13px; height: 13px; }
+
+    /* Slot 3x2 Icon Grid */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .slot-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .slot-btn svg { width: 17px; height: 17px; opacity: 0.84; }
+    .slot-btn .slot-line { display: inline-flex; align-items: baseline; gap: 4px; }
+    .slot-btn .cnt { font-family: var(--font-mono); font-size: 11.5px; color: var(--meta); }
+    .slot-btn:hover { border-color: var(--cyan-border); background: var(--cyan-soft); color: var(--fg); }
+    .slot-btn.active { background: var(--ink-active); border-color: var(--ink-active); color: var(--ink-active-fg); font-weight: 600; }
+    .slot-btn.active svg { opacity: 1; color: var(--gold-bright); }
+    .slot-btn.active .cnt { color: rgba(255, 255, 255, 0.78); }
+
+    /* Enlarged Visual Filter Pills */
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .r-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--fg-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: all 0.14s ease;
+    }
+    .r-pill .cnt { font-family: var(--font-mono); font-size: 12px; color: var(--meta); }
+    .r-pill:hover { border-color: var(--gold-bright); background: var(--gold-soft); color: var(--gold-deep); }
+    .r-pill.active { background: var(--ink-active); border-color: var(--ink-active); color: #ffffff; font-weight: 600; }
+    .r-pill.active .cnt { color: var(--gold-bright); }
+    .r-pill.is-noset { color: var(--meta); }
+    .r-pill.is-noset.active { color: #ffffff; }
+    .r-pill.is-drop-all { background: var(--drop-bg); border-color: var(--drop-border); color: var(--drop-fg); font-weight: 600; }
+    .r-pill.is-drop-all:hover { background: #dcf5e8; }
+    .r-pill.is-drop-all.active { background: #146c47; border-color: #146c47; color: #ffffff; }
+    .r-pill.is-drop-all.active .cnt { color: #b7f0d4; }
+
+    /* Element Medallions */
+    .elem-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .elem-medallion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .elem-medallion .gem { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1.5px; background: currentColor; flex-shrink: 0; }
+    .elem-medallion .cnt { font-family: var(--font-mono); font-size: 12px; opacity: 0.78; }
+    .elem-medallion[data-elem="雷"] { color: var(--elem-thunder-fg); background: var(--elem-thunder-bg); border-color: var(--elem-thunder-bd); }
+    .elem-medallion[data-elem="暗"] { color: var(--elem-dark-fg);    background: var(--elem-dark-bg);    border-color: var(--elem-dark-bd); }
+    .elem-medallion[data-elem="风"] { color: var(--elem-wind-fg);    background: var(--elem-wind-bg);    border-color: var(--elem-wind-bd); }
+    .elem-medallion[data-elem="火"] { color: var(--elem-fire-fg);    background: var(--elem-fire-bg);    border-color: var(--elem-fire-bd); }
+    .elem-medallion[data-elem="光"] { color: var(--elem-light-fg);   background: var(--elem-light-bg);   border-color: var(--elem-light-bd); }
+    .elem-medallion[data-elem="木"] { color: var(--elem-wood-fg);    background: var(--elem-wood-bg);    border-color: var(--elem-wood-bd); }
+    .elem-medallion[data-elem="水"] { color: var(--elem-water-fg);   background: var(--elem-water-bg);   border-color: var(--elem-water-bd); }
+    .elem-medallion[data-elem="地"] { color: var(--elem-earth-fg);   background: var(--elem-earth-bg);   border-color: var(--elem-earth-bd); }
+    .elem-medallion[data-elem="冰"] { color: var(--elem-ice-fg);     background: var(--elem-ice-bg);     border-color: var(--elem-ice-bd); }
+    .elem-medallion[data-elem="无属性"] { color: var(--elem-none-fg); background: var(--elem-none-bg); border-color: var(--elem-none-bd); }
+    .elem-medallion:hover { transform: translateY(-1px); }
+    .elem-medallion.active { background: var(--ink-active); border-color: var(--ink-active); color: #ffffff; }
+    .elem-medallion.active .gem { background: var(--gold-bright); }
+
+    .sub-drops-toggle {
+      margin-top: 7px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .sub-drops-toggle:hover { color: var(--fg); border-color: var(--gold); }
+    .sub-drops-list { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .sub-drops-list.show { display: flex; }
+
+    /* ============================================================
+       3. FULL-BLEED 5-STAR RELIC GALLERY
+       ============================================================ */
+    .gallery-stage {
+      position: relative;
+      z-index: 1;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 18px 28px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Active Filter Chips (Only visible when filters active) */
+    .active-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .active-strip.show { display: flex; }
+    .active-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--gold-border);
+      color: var(--fg);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+    .active-pill .ap-key { color: var(--gold-deep); font-weight: 600; }
+    .active-pill .ap-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1;
+    }
+    .active-pill:hover { border-color: var(--ink-active); background: var(--ink-active); color: #ffffff; }
+    .active-pill:hover .ap-key { color: var(--gold-bright); }
+    .active-pill:hover .ap-x { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    .btn-reset {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-border);
+      background: #ffffff;
+      color: var(--gold-deep);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .btn-reset:hover { background: var(--ink-active); border-color: var(--ink-active); color: #ffffff; }
+
+    /* Set Resonance Bar (Only visible when set selected) */
+    .set-banner {
+      position: relative;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      border-left: 3.5px solid var(--gold-bright);
+      background: linear-gradient(100deg, #fbf6eb 0%, rgba(255, 255, 255, 0.96) 46%, #f4f9ff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+    .set-banner.show { display: flex; }
+    .set-banner::before,
+    .set-banner::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .set-banner::before { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
+    .set-banner::after  { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+    .set-banner-head { display: flex; align-items: center; gap: 8px; }
+    .set-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: var(--ink-active);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .set-tag::before { content: "✦"; font-family: var(--font-sans); font-size: 10px; color: var(--gold-bright); }
+    .set-bonus-row { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--fg); line-height: 1.5; }
+    .set-bonus-row:empty { display: none; }
+    .set-bonus-row.muted { color: var(--fg-secondary); }
+    .pc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Sculpted 5-Star Relic Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cards-grid.hide { display: none; }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      --card-glow: var(--elem-none-glow);
+    }
+    .card[data-elem="雷"] { --card-glow: var(--elem-thunder-glow); }
+    .card[data-elem="暗"] { --card-glow: var(--elem-dark-glow); }
+    .card[data-elem="风"] { --card-glow: var(--elem-wind-glow); }
+    .card[data-elem="火"] { --card-glow: var(--elem-fire-glow); }
+    .card[data-elem="光"] { --card-glow: var(--elem-light-glow); }
+    .card[data-elem="木"] { --card-glow: var(--elem-wood-glow); }
+    .card[data-elem="水"] { --card-glow: var(--elem-water-glow); }
+    .card[data-elem="地"] { --card-glow: var(--elem-earth-glow); }
+    .card[data-elem="冰"] { --card-glow: var(--elem-ice-glow); }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 170px;
+      height: 105px;
+      background: radial-gradient(circle at 18% 18%, var(--card-glow), transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 248, 225, 0.55) 46%,
+        rgba(92, 194, 255, 0.16) 52%,
+        transparent 70%
+      );
+      transform: translateX(-115%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold-bright); box-shadow: var(--shadow-hover); }
+    .card:hover::after { transform: translateX(115%); }
+
+    .corner-br {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: rgba(184, 155, 106, 0.42);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 2;
+      transition: border-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+    .corner-br.tl { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
+    .corner-br.tr { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
+    .corner-br.bl { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; }
+    .corner-br.br { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+    .card:hover .corner-br { border-color: var(--gold); width: 9px; height: 9px; }
+
+    .card-body, .sources { position: relative; z-index: 2; }
+    .card-body { display: flex; flex-direction: column; gap: 10px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .card-title-wrap { min-width: 0; }
+
+    /* Astrolabe 5-Star Icon Pedestal */
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--icon-border);
+      background: var(--icon-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px -3px rgba(184, 155, 106, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .icon-ring-svg {
+      position: absolute;
+      inset: 2px;
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
+      pointer-events: none;
+      opacity: 0.55;
+      transition: transform 0.6s ease, opacity 0.2s ease;
+    }
+    .card:hover .icon-ring-svg { transform: rotate(30deg); opacity: 0.85; }
+    .icon-box img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 5px; transition: transform 0.22s ease; }
+    .card:hover .icon-box img { transform: scale(1.07); }
+    .icon-box.sm { width: 36px; height: 36px; border-radius: 7px; }
+    .icon-box.sm img { padding: 3px; }
+    .icon-box.sm .icon-ring-svg { display: none; }
+    .icon-box.lg { width: 92px; height: 92px; border-radius: 13px; }
+    .icon-box.lg img { padding: 8px; }
+    .icon-box.lg .icon-ring-svg { opacity: 0.78; animation: astrolabeRotate 45s linear infinite; }
+    .icon-fallback { position: relative; z-index: 1; width: 24px; height: 24px; color: var(--gold-deep); opacity: 0.85; }
+    .icon-box.sm .icon-fallback { width: 16px; height: 16px; }
+    .icon-box.lg .icon-fallback { width: 36px; height: 36px; }
+
+    .item-name { margin: 0; font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--fg); line-height: 1.28; letter-spacing: 0.02em; }
+    .item-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .stars { color: var(--gold-bright); font-size: 10.5px; letter-spacing: 0.4px; line-height: 1; }
+    .slot-tag { font-size: 10.5px; font-weight: 500; padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--fg-secondary); line-height: 1.4; }
+    .elem-tag { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--elem-none-bd); color: var(--elem-none-fg); background: var(--elem-none-bg); line-height: 1.4; }
+    .elem-tag[data-elem="雷"] { color: var(--elem-thunder-fg); background: var(--elem-thunder-bg); border-color: var(--elem-thunder-bd); }
+    .elem-tag[data-elem="暗"] { color: var(--elem-dark-fg);    background: var(--elem-dark-bg);    border-color: var(--elem-dark-bd); }
+    .elem-tag[data-elem="风"] { color: var(--elem-wind-fg);    background: var(--elem-wind-bg);    border-color: var(--elem-wind-bd); }
+    .elem-tag[data-elem="火"] { color: var(--elem-fire-fg);    background: var(--elem-fire-bg);    border-color: var(--elem-fire-bd); }
+    .elem-tag[data-elem="光"] { color: var(--elem-light-fg);   background: var(--elem-light-bg);   border-color: var(--elem-light-bd); }
+    .elem-tag[data-elem="木"] { color: var(--elem-wood-fg);    background: var(--elem-wood-bg);    border-color: var(--elem-wood-bd); }
+    .elem-tag[data-elem="水"] { color: var(--elem-water-fg);   background: var(--elem-water-bg);   border-color: var(--elem-water-bd); }
+    .elem-tag[data-elem="地"] { color: var(--elem-earth-fg);   background: var(--elem-earth-bg);   border-color: var(--elem-earth-bd); }
+    .elem-tag[data-elem="冰"] { color: var(--elem-ice-fg);     background: var(--elem-ice-bg);     border-color: var(--elem-ice-bd); }
+    .set-pill { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--set-bg); color: var(--set-fg); border: 1px solid var(--set-border); white-space: nowrap; flex-shrink: 0; }
+
+    /* RPG Primary Stat Readout Bars */
+    .stat-bars { display: flex; flex-direction: column; gap: 4px; }
+    .stat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
+      border-left: 2.5px solid var(--cyan);
+      font-size: 12px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-bar-label { color: var(--fg-secondary); font-weight: 500; }
+    .stat-bar-val { color: var(--stat-val); font-weight: 700; font-family: var(--font-mono); font-size: 12px; }
+    .main-stat { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 7px; border-radius: 4px; background: var(--stat-bg); border: 1px solid var(--stat-border); color: var(--fg); font-weight: 600; }
+    .main-stat .stat-val { color: var(--stat-val); font-weight: 700; }
+
+    /* Traits */
+    .traits-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .trait-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--trait-bg);
+      border: 1px solid var(--trait-border);
+      color: var(--trait-fg);
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .trait-stat:hover { border-color: var(--cyan); background: var(--cyan-soft); color: var(--fg); }
+    .trait-stat.is-base { background: var(--trait-base-bg); border-color: var(--trait-base-border); color: var(--trait-base-fg); font-weight: 600; }
+    .trait-tier { font-size: 10px; font-weight: 700; color: var(--gold-deep); }
+    .trait-lv { color: var(--meta); font-size: 10.5px; font-family: var(--font-mono); }
+
+    /* Sources Footer */
+    .sources { padding-top: 9px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 5px; }
+    .source-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); line-height: 1.4; }
+    .source-tag.drop { background: var(--drop-bg); color: var(--drop-fg); border-color: var(--drop-border); font-weight: 600; }
+    .source-tag.drop::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+
+    /* Matrix / Table View */
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); overflow-x: auto; display: none; }
+    .table-wrap.show { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; font-variant-numeric: tabular-nums; }
+    thead th { position: sticky; top: 0; z-index: 2; background: #f5f8fc; color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 11px 13px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+    tbody td { padding: 9px 13px; border-bottom: 1px dashed var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { cursor: pointer; transition: background-color 0.14s ease; }
+    tbody tr:hover td { background: #f4f9ff; }
+    .td-name { font-family: var(--font-serif); font-size: 14px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+    .td-name-inner { display: flex; align-items: center; gap: 9px; }
+    .td-stack { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+    /* Empty State */
+    .empty { text-align: center; padding: 56px 20px; background: var(--card); border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--muted); display: none; }
+    .empty.show { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .empty-title { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--fg); }
+
+    /* Slide-Over Relic Inspector Drawer */
+    .inspector-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(24, 34, 52, 0.36); backdrop-filter: blur(4px); display: flex; justify-content: flex-end; }
+    .inspector-backdrop[hidden] { display: none; }
+    .inspector-drawer { width: 100%; max-width: 440px; height: 100%; background: #ffffff; border-left: 1px solid var(--border-strong); box-shadow: -18px 0 48px rgba(24, 34, 52, 0.18); display: flex; flex-direction: column; overflow: hidden; animation: slideFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slideFromRight { from { transform: translateX(32px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .inspector-hero { padding: 18px 20px 16px; background: radial-gradient(circle at 22% 35%, var(--insp-glow, rgba(56, 163, 241, 0.16)), transparent 65%), linear-gradient(180deg, #e7f3fc 0%, #ffffff 100%); border-bottom: 1px solid var(--border); }
+    .inspector-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .inspector-code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-deep); }
+    .inspector-close { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.85); color: var(--fg-secondary); font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .inspector-close:hover { background: var(--ink-active); color: #ffffff; border-color: var(--ink-active); }
+    .inspector-head { display: flex; align-items: center; gap: 14px; }
+    .inspector-name { margin: 0; font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--fg); letter-spacing: 0.03em; }
+    .inspector-body { flex: 1; overflow-y: auto; padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+    .insp-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 7px; }
+    .insp-section-title::before { content: "✦ "; color: var(--gold); }
+    .insp-set-card { padding: 11px 13px; border-radius: 8px; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold-bright); background: linear-gradient(95deg, var(--gold-soft), #ffffff 55%); display: flex; flex-direction: column; gap: 6px; }
+    .insp-footer { padding: 12px 20px; border-top: 1px solid var(--border); background: #fafcff; display: flex; gap: 8px; }
+    .insp-action-btn { flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: #ffffff; color: var(--fg); font-size: 12px; font-weight: 600; transition: all 0.14s ease; }
+    .insp-action-btn:hover { background: var(--ink-active); border-color: var(--ink-active); color: #ffffff; }
+    .insp-action-btn.primary { background: var(--ink-active); border-color: var(--ink-active); color: #ffffff; }
+    .insp-action-btn.primary:hover { background: var(--ink-active-hover); }
+
+    /* Trait Level Details Modal */
+    .trait-modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(25, 30, 40, 0.44); backdrop-filter: blur(4px); }
+    .trait-modal[hidden] { display: none; }
+    .trait-dialog { width: 100%; max-width: 540px; max-height: min(84vh, 700px); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 22px 50px rgba(24, 32, 48, 0.24); overflow: hidden; }
+    .trait-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: linear-gradient(180deg, rgba(220, 238, 250, 0.42) 0%, #ffffff 100%); border-bottom: 1px solid var(--border); }
+    .trait-dialog-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .trait-dialog-title { margin: 0; font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--fg); }
+    .trait-dialog-range { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold-deep); }
+    .trait-dialog-close { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg-secondary); font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .trait-dialog-close:hover { background: var(--surface-hover); color: var(--fg); }
+    .trait-dialog-body { padding: 12px 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .trait-lv-row { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; line-height: 1.5; }
+    .trait-lv-row.is-current { background: var(--cyan-soft); border-color: var(--cyan-border); }
+    .trait-lv-badge { font-weight: 700; font-size: 12px; color: var(--stat-val); white-space: nowrap; font-family: var(--font-mono); }
+    .trait-lv-row.is-current .trait-lv-badge { color: #0369a1; }
+    .trait-lv-desc { color: var(--fg); }
+    .trait-lv-current-pill { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--cyan); color: #ffffff; vertical-align: 1px; }
+
+    /* ============================================================
+       HOVER EFFECT POPOVER (Sets & Traits, Zero-Flicker Overlay)
+       ============================================================ */
+    .hover-popover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2100;
+      pointer-events: none;
+      max-width: min(400px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-bright);
+      border-radius: 10px;
+      box-shadow: 0 16px 40px -10px rgba(24, 38, 64, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+      opacity: 0;
+      transform: translateY(4px) scale(0.985);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      visibility: hidden;
+    }
+    .hover-popover.is-wide { max-width: min(450px, calc(100vw - 24px)); }
+    .hover-popover.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+    }
+    .hover-popover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--cyan-bright), var(--gold-bright));
+      opacity: 0.9;
+    }
+    .hp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 8px;
+      background: linear-gradient(180deg, rgba(226, 241, 252, 0.55) 0%, rgba(255, 255, 255, 0.95) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hp-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: 0.03em;
+    }
+    .hp-title .star { color: var(--cyan); font-size: 12px; }
+    .hp-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-deep);
+      white-space: nowrap;
+    }
+    .hp-body {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.48;
+      font-variant-numeric: tabular-nums;
+    }
+    .hp-set-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--fg);
+    }
+    .hp-set-row.muted { color: var(--fg-secondary); }
+    .hp-trait-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .hp-trait-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 8px;
+    }
+    .hp-lv-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      line-height: 1.38;
+    }
+    .hp-lv-row.is-current {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      font-weight: 600;
+    }
+    .hp-lv-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--stat-val);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 36px;
+    }
+    .hp-lv-row.is-current .hp-lv-num { color: #0369a1; }
+    .hp-lv-text { color: var(--fg); }
+    .hp-cur-tag {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: var(--cyan);
+      color: #ffffff;
+      vertical-align: 1px;
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (min-width: 1520px) {
+      .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      .top-pill-dock { top: 8px; padding: 0 10px; }
+      .top-pill { padding: 5px 6px 5px 10px; gap: 6px; }
+      .pill-brand { font-size: 14.5px; }
+      .pill-count { font-size: 10.5px; padding: 2px 6px; }
+      .search-kbd { display: none; }
+      #search { padding: 5px 24px 5px 26px; font-size: 12.5px; }
+      .search-icon { left: 8px; width: 13px; height: 13px; }
+      .icon-btn { width: 25px; height: 25px; }
+      .csv-icon-btn { width: 28px; height: 28px; }
+
+      .corner-zone { width: 92px; height: 92px; }
+      .arc-handle { width: 84px; height: 84px; }
+      .arc-handle-content { bottom: 11px; }
+      .arc-handle.left .arc-handle-content { left: 10px; }
+      .arc-handle.right .arc-handle-content { right: 10px; }
+      .arc-handle .ah-label { font-size: 11.5px; }
+      .arc-handle .ah-star { font-size: 12px; }
+
+      .filter-wing { width: min(372px, 94vw); height: min(372px, 94vw); }
+      .wing-safe { width: 68%; height: 68%; }
+      .filter-wing.left .wing-safe { padding: 10px 8px 8px 10px; }
+      .filter-wing.right .wing-safe { padding: 10px 10px 8px 8px; }
+      .wtab-btn { font-size: 13px; padding: 5px 4px; }
+      .slot-btn { padding: 7px 3px; font-size: 12.5px; }
+      .slot-btn .cnt { font-size: 10.5px; }
+      .r-pill { font-size: 13px; padding: 5px 9px; }
+      .r-pill .cnt { font-size: 11px; }
+      .elem-medallion { font-size: 13px; padding: 5px 9px; }
+      .elem-medallion .cnt { font-size: 11px; }
+
+      .gallery-stage { padding: 12px 12px 96px; gap: 10px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 13px 14px; }
+      .icon-box { width: 54px; height: 54px; }
+      .inspector-drawer { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Astrolabe Watermark -->
+  <svg class="stage-watermark" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+    <g class="astrolabe-spin">
+      <circle cx="260" cy="260" r="230" stroke="#b89b6a" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 8"/>
+      <circle cx="260" cy="260" r="184" stroke="#38a3f1" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="260" cy="260" r="130" stroke="#b89b6a" stroke-opacity="0.26" stroke-width="1"/>
+      <ellipse cx="260" cy="260" rx="212" ry="82" transform="rotate(-24 260 260)" stroke="#38a3f1" stroke-opacity="0.2" stroke-width="1"/>
+      <path d="M260 62 L264 72 L274 76 L264 80 L260 90 L256 80 L246 76 L256 72 Z" fill="#38a3f1" fill-opacity="0.45"/>
+      <path d="M442 248 L446 256 L454 260 L446 264 L442 272 L438 264 L430 260 L438 256 Z" fill="#b89b6a" fill-opacity="0.5"/>
+    </g>
+  </svg>
+
+  <!-- 1. Minimal Floating Top Search Pill -->
+  <div class="top-pill-dock">
+    <header class="top-pill">
+      <h1 class="pill-brand"><span class="star" aria-hidden="true">✦</span><span>装备图鉴</span></h1>
+      <span id="count-label" class="pill-count">95/95</span>
+
+      <div id="search-box" class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="搜索..." autocomplete="off" />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button id="search-clear" class="search-clear" type="button" aria-label="清空">×</button>
+      </div>
+
+      <div class="pill-actions">
+        <div class="icon-seg" role="group" aria-label="视图">
+          <button id="btn-grid" class="icon-btn active" type="button" title="卡片视图" aria-label="卡片视图">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button id="btn-table" class="icon-btn" type="button" title="矩阵视图" aria-label="矩阵视图">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+          </button>
+        </div>
+        <button id="btn-csv" class="csv-icon-btn" type="button" title="导出 CSV" aria-label="导出 CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- 2. Quarter-Circle Celestial Astrolabe Filter Arcs -->
+  <div id="wing-backdrop" class="wing-backdrop"></div>
+
+  <!-- Bottom-Left Quarter-Circle Zone & Handle -->
+  <div id="zone-left" class="corner-zone left" aria-hidden="true"></div>
+  <button id="handle-left" class="arc-handle left" type="button" aria-label="部位·套装·来源筛选" aria-expanded="false">
+    <svg class="arc-handle-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M 0 12 A 88 88 0 0 1 88 100" stroke="#d4b57a" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M 0 24 A 76 76 0 0 1 76 100" stroke="#38a3f1" stroke-opacity="0.28" stroke-width="0.9"/>
+      <circle cx="62" cy="38" r="2.2" fill="#38a3f1" fill-opacity="0.7"/>
+    </svg>
+    <div class="arc-handle-content">
+      <div class="ah-top">
+        <span class="ah-star" aria-hidden="true">✦</span>
+        <span id="badge-left" class="eh-badge">0</span>
+      </div>
+      <span class="ah-label">部位·套装</span>
+    </div>
+  </button>
+
+  <!-- Bottom-Left Expanded Quarter-Circle Sector -->
+  <aside id="wing-left" class="filter-wing left" aria-label="部位·套装·来源">
+    <svg class="wing-astrolabe-svg" viewBox="0 0 470 470" fill="none" aria-hidden="true">
+      <path d="M 0 16 A 454 454 0 0 1 454 470" stroke="#d4b57a" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 7"/>
+      <path d="M 0 36 A 434 434 0 0 1 434 470" stroke="#38a3f1" stroke-opacity="0.32" stroke-width="1"/>
+      <path d="M 0 58 A 412 412 0 0 1 412 470" stroke="#b89b6a" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="1 6"/>
+      <path d="M 164 46 L 167 54 L 175 57 L 167 60 L 164 68 L 161 60 L 153 57 L 161 54 Z" fill="#38a3f1" fill-opacity="0.65"/>
+      <path d="M 328 142 L 331 150 L 339 153 L 331 156 L 328 164 L 325 156 L 317 153 L 325 150 Z" fill="#b89b6a" fill-opacity="0.7"/>
+      <circle cx="416" cy="306" r="3" fill="#38a3f1" fill-opacity="0.55"/>
+    </svg>
+    <div class="wing-safe">
+      <div class="wing-tabs" role="tablist" aria-label="左侧筛选分类">
+        <button class="wtab-btn active" type="button" data-wing="left" data-pane="slot">
+          <span>部位</span><span id="dot-slot" class="wtab-dot"></span>
+        </button>
+        <button class="wtab-btn" type="button" data-wing="left" data-pane="set">
+          <span>套装</span><span id="dot-set" class="wtab-dot"></span>
+        </button>
+        <button class="wtab-btn" type="button" data-wing="left" data-pane="source">
+          <span>来源</span><span id="dot-source" class="wtab-dot"></span>
+        </button>
+      </div>
+      <div class="wing-panes">
+        <div id="pane-slot" class="wing-pane active">
+          <div id="slot-rail" class="slot-grid" role="group" aria-label="部位"></div>
+        </div>
+        <div id="pane-set" class="wing-pane">
+          <div id="set-ribbon" class="pill-wrap" role="group" aria-label="套装"></div>
+        </div>
+        <div id="pane-source" class="wing-pane">
+          <div id="source-matrix" class="pill-wrap"></div>
+        </div>
+      </div>
+      <div class="wing-hub">
+        <span class="wing-hub-title"><span class="star" aria-hidden="true">✦</span><span>部位 · 套装 · 来源</span></span>
+        <div class="wing-hub-actions">
+          <button id="pin-left" class="wing-mini-btn" type="button" title="固定" aria-label="固定左侧星盘" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+          </button>
+          <button id="close-left" class="wing-mini-btn" type="button" aria-label="关闭">&times;</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom-Right Quarter-Circle Zone & Handle -->
+  <div id="zone-right" class="corner-zone right" aria-hidden="true"></div>
+  <button id="handle-right" class="arc-handle right" type="button" aria-label="属性·词条筛选" aria-expanded="false">
+    <svg class="arc-handle-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M 100 12 A 88 88 0 0 0 12 100" stroke="#d4b57a" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M 100 24 A 76 76 0 0 0 24 100" stroke="#38a3f1" stroke-opacity="0.28" stroke-width="0.9"/>
+      <circle cx="38" cy="38" r="2.2" fill="#38a3f1" fill-opacity="0.7"/>
+    </svg>
+    <div class="arc-handle-content">
+      <div class="ah-top">
+        <span id="badge-right" class="eh-badge">0</span>
+        <span class="ah-star" aria-hidden="true">✦</span>
+      </div>
+      <span class="ah-label">属性·词条</span>
+    </div>
+  </button>
+
+  <!-- Bottom-Right Expanded Quarter-Circle Sector -->
+  <aside id="wing-right" class="filter-wing right" aria-label="元素·主属性·词条">
+    <svg class="wing-astrolabe-svg" viewBox="0 0 470 470" fill="none" aria-hidden="true">
+      <path d="M 470 16 A 454 454 0 0 0 16 470" stroke="#d4b57a" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 7"/>
+      <path d="M 470 36 A 434 434 0 0 0 36 470" stroke="#38a3f1" stroke-opacity="0.32" stroke-width="1"/>
+      <path d="M 470 58 A 412 412 0 0 0 58 470" stroke="#b89b6a" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="1 6"/>
+      <path d="M 306 46 L 309 54 L 317 57 L 309 60 L 306 68 L 303 60 L 295 57 L 303 54 Z" fill="#38a3f1" fill-opacity="0.65"/>
+      <path d="M 142 142 L 145 150 L 153 153 L 145 156 L 142 164 L 139 156 L 131 153 L 139 150 Z" fill="#b89b6a" fill-opacity="0.7"/>
+      <circle cx="54" cy="306" r="3" fill="#38a3f1" fill-opacity="0.55"/>
+    </svg>
+    <div class="wing-safe">
+      <div class="wing-tabs" role="tablist" aria-label="右侧筛选分类">
+        <button class="wtab-btn active" type="button" data-wing="right" data-pane="elem">
+          <span>元素</span><span id="dot-elem" class="wtab-dot"></span>
+        </button>
+        <button class="wtab-btn" type="button" data-wing="right" data-pane="main">
+          <span>主属性</span><span id="dot-main" class="wtab-dot"></span>
+        </button>
+        <button class="wtab-btn" type="button" data-wing="right" data-pane="trait">
+          <span>词条</span><span id="dot-trait" class="wtab-dot"></span>
+        </button>
+      </div>
+      <div class="wing-panes">
+        <div id="pane-elem" class="wing-pane active">
+          <div id="elem-matrix" class="elem-grid" role="group" aria-label="元素"></div>
+        </div>
+        <div id="pane-main" class="wing-pane">
+          <div id="main-matrix" class="pill-wrap"></div>
+        </div>
+        <div id="pane-trait" class="wing-pane">
+          <div id="chips" class="pill-wrap"></div>
+        </div>
+      </div>
+      <div class="wing-hub">
+        <div class="wing-hub-actions">
+          <button id="close-right" class="wing-mini-btn" type="button" aria-label="关闭">&times;</button>
+          <button id="pin-right" class="wing-mini-btn" type="button" title="固定" aria-label="固定右侧星盘" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+          </button>
+        </div>
+        <span class="wing-hub-title"><span>元素 · 主属性 · 词条</span><span class="star" aria-hidden="true">✦</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3. Full-Bleed 5-Star Relic Gallery -->
+  <main class="gallery-stage">
+    <div id="active-filters" class="active-strip">
+      <div id="active-pills" class="active-pills"></div>
+      <button id="reset" class="btn-reset" type="button">重置</button>
+    </div>
+
+    <div id="set-banner" class="set-banner">
+      <div class="set-banner-head"><span id="sb-name" class="set-tag"></span></div>
+      <div id="sb-2pc" class="set-bonus-row"></div>
+      <div id="sb-4pc" class="set-bonus-row muted"></div>
+    </div>
+
+    <div id="cards" class="cards-grid"></div>
+
+    <div id="table-wrap" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>装备</th>
+            <th>部位 / 元素</th>
+            <th>主属性</th>
+            <th>词条</th>
+            <th>套装</th>
+            <th>来源</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="empty" class="empty">
+      <div class="empty-title">✦ 无匹配装备</div>
+      <button id="empty-reset" class="btn-reset" type="button">重置</button>
+    </div>
+  </main>
+
+  <!-- Slide-Over Relic Inspector Drawer -->
+  <div id="inspector-backdrop" class="inspector-backdrop" role="dialog" aria-modal="true" aria-labelledby="insp-name" hidden>
+    <aside class="inspector-drawer">
+      <div id="insp-hero" class="inspector-hero">
+        <div class="inspector-top-bar">
+          <span id="insp-code" class="inspector-code">NO.001</span>
+          <button id="insp-close" class="inspector-close" type="button" aria-label="关闭">&times;</button>
+        </div>
+        <div class="inspector-head">
+          <div id="insp-icon"></div>
+          <div>
+            <h2 id="insp-name" class="inspector-name"></h2>
+            <div id="insp-meta" class="item-meta"></div>
+          </div>
+        </div>
+      </div>
+      <div id="insp-body" class="inspector-body"></div>
+      <div id="insp-footer" class="insp-footer"></div>
+    </aside>
+  </div>
+
+  <!-- Trait Level Details Modal -->
+  <div id="trait-modal" class="trait-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title" hidden>
+    <div class="trait-dialog">
+      <div class="trait-dialog-head">
+        <div class="trait-dialog-title-row">
+          <h2 id="tm-title" class="trait-dialog-title"></h2>
+          <span id="tm-range" class="trait-dialog-range"></span>
+        </div>
+        <button id="tm-close" class="trait-dialog-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+      <div id="tm-body" class="trait-dialog-body"></div>
+    </div>
+  </div>
+
+  <!-- Reusable Viewport-Clamped Hover Effect Popover -->
+  <div id="hover-popover" class="hover-popover" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    const SETS = {
+      "摧锋": { "2pc": "架势破坏效率提高15%", "4pc": "携带者每次进行普攻或重击时，全队造成的伤害提高2.5%，持续30秒，可叠加6层。" },
+      "藏锋破势": { "2pc": "暴击率提高8%", "4pc": "携带者造成暴击伤害时，自身暴击伤害提高3.5%，持续15秒，可叠加10层。" },
+      "愈伤的慈悲": { "2pc": "治疗加成提高20%", "4pc": "携带者进行治疗后，受治疗角色攻击力提高15%，持续30秒。" },
+      "长空协奏": { "2pc": "超限强度提高120点", "4pc": "携带者消耗印记时，自身超限伤害提高8%，持续15秒，可叠加3层。" },
+      "隙间锐影": { "2pc": "架势破坏效率提高15%", "4pc": "携带者星鸣技和重击命中时，使敌方架势被破坏效率提高35%，持续30秒。" },
+      "昂扬巡礼": { "2pc": "攻击力提高10%", "4pc": "携带者入场时，自身攻击力提高12%，持续30秒。携带者命中架势被破坏的敌方时，自身攻击力提高8%，持续15秒。" },
+      "复奏之章": { "2pc": "能量回复增幅提高10%", "4pc": "携带者施放星鸣技后，全队星决蓄能恢复速度提高20%，持续30秒。" },
+      "星月齐音": { "2pc": "超限会心率提高8%", "4pc": "携带者入场时，自身超限强度提高16%，持续30秒。携带者造成超限伤害时，自身防御穿透提高8%，持续15秒。" },
+      "陷阵勇志": { "2pc": "超限强度提高120点", "4pc": "携带者施放星决技后，全队超限伤害提高20%，持续30秒。" },
+      "行旅磨锋": { "2pc": "攻击力提高10%", "4pc": "携带者施放星鸣技后，全队全属性伤害提高25%，持续30秒。" },
+      "无套装效果": { "2pc": "该装备暂无套装效果", "4pc": "" }
+    };
+
+    const ITEMS = [
+      {id:1,name:"落雷的裁决",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 雄发 Lv.1", "◇2 劲贯 Lv.1"],set:"摧锋",sources:["苍雷之卫"],slot:"耳环",icon:"assets/equip/1.png"},
+      {id:2,name:"冥夜碎魂",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1", "◇3 强袭·增伤 Lv.1"],set:"摧锋",sources:["苍雷之卫"],slot:"耳环",icon:"assets/equip/2.png"},
+      {id:3,name:"乘风巡空",element:"风",main_stats:["风属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1", "◇3 贯击·增伤 Lv.1"],set:"摧锋",sources:["苍雷之卫"],slot:"耳环",icon:"assets/equip/3.png"},
+      {id:4,name:"破风之锋",element:"无",main_stats:["防御 +18"],traits:["丰体 Lv.2", "◇1 生息 Lv.1", "◇2 劲贯 Lv.1"],set:"摧锋",sources:["苍雷之卫"],slot:"下装",icon:"assets/equip/4.png"},
+      {id:5,name:"灼热的长路",element:"火",main_stats:["火属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["丰体 Lv.2", "◇1 劲贯 Lv.2", "◇2 贯击·增伤 Lv.2"],set:"藏锋破势",sources:["苍雷之卫"],slot:"戒指",icon:"assets/equip/5.png"},
+      {id:6,name:"散月之华",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["坚守 Lv.2", "◇1 劲贯 Lv.1", "◇2 猛击 Lv.1", "◇4 劲贯·累势 Lv.1"],set:"藏锋破势",sources:["苍雷之卫"],slot:"戒指",icon:"assets/equip/6.png"},
+      {id:7,name:"晨星将升",element:"光",main_stats:["光属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["丰体 Lv.2", "◇1 劲贯 Lv.1", "◇2 星移·劲贯 Lv.1"],set:"藏锋破势",sources:["苍雷之卫"],slot:"戒指",icon:"assets/equip/7.png"},
+      {id:8,name:"勇者的锐意",element:"无",main_stats:["生命 +390"],traits:["坚守 Lv.2", "◇1 猛击 Lv.1", "◇2 锐守 Lv.1"],set:"藏锋破势",sources:["苍雷之卫"],slot:"上装",icon:"assets/equip/8.png"},
+      {id:9,name:"雷殛",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "超限强度 +40"],traits:["超限强度 Lv.2", "◇1 累势 Lv.1", "◇4 强袭·增伤 Lv.2"],set:"无套装效果",sources:["苍雷之卫"],slot:"武器",icon:"assets/equip/9.png"},
+      {id:10,name:"旷野烈阳",element:"火",main_stats:["火属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇1 贯击·增伤 Lv.1", "◇4 劲贯 Lv.2"],set:"无套装效果",sources:["苍雷之卫", "湍流之守"],slot:"武器",icon:"assets/equip/10.png"},
+      {id:11,name:"圣辉恩祝",element:"光",main_stats:["光属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["丰体 Lv.2", "◇1 生息 Lv.1", "◇4 雄发 Lv.2"],set:"愈伤的慈悲",sources:["烈炎之佑"],slot:"戒指",icon:"assets/equip/11.png"},
+      {id:12,name:"青藤礼赞",element:"木",main_stats:["木属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["生息 Lv.2", "◇1 累势 Lv.1", "◇2 壁立 Lv.1", "◇6 疾转 Lv.2"],set:"愈伤的慈悲",sources:["烈炎之佑"],slot:"戒指",icon:"assets/equip/12.png"},
+      {id:13,name:"涟漪不息",element:"水",main_stats:["水属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["累势 Lv.2", "◇1 生息 Lv.1", "◇2 疾转 Lv.1", "◇6 雄发 Lv.2"],set:"愈伤的慈悲",sources:["烈炎之佑"],slot:"戒指",icon:"assets/equip/13.png"},
+      {id:14,name:"树海之荫",element:"无",main_stats:["生命 +390"],traits:["生息 Lv.2", "◇1 壁立 Lv.1", "◇4 雄发 Lv.1"],set:"愈伤的慈悲",sources:["烈炎之佑"],slot:"上装",icon:"assets/equip/14.png"},
+      {id:15,name:"翠华响",element:"风",main_stats:["风属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["累势 Lv.2", "◇1 超限会心率 Lv.1", "◇2 贯击·增伤 Lv.1", "◇4 超限·重锋 Lv.1"],set:"长空协奏",sources:["烈炎之佑"],slot:"耳环",icon:"assets/equip/15.png"},
+      {id:16,name:"赤焰融星",element:"火",main_stats:["火属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["累势 Lv.2", "◇1 超限会心率 Lv.1", "◇6 强袭·增伤 Lv.2"],set:"长空协奏",sources:["烈炎之佑"],slot:"耳环",icon:"assets/equip/16.png"},
+      {id:17,name:"心之回响",element:"无",main_stats:["防御 +18"],traits:["生息 Lv.2", "◇1 超限会心率 Lv.1", "◇4 强袭·增伤 Lv.2"],set:"长空协奏",sources:["烈炎之佑"],slot:"下装",icon:"assets/equip/17.png"},
+      {id:18,name:"潮汐圣典",element:"水",main_stats:["水属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["丰体 Lv.2", "◇1 累势 Lv.1", "◇2 坚守 Lv.1", "◇4 雄发 Lv.2"],set:"无套装效果",sources:["烈炎之佑", "日月之捍"],slot:"武器",icon:"assets/equip/18.png"},
+      {id:19,name:"辉光裂痕",element:"光",main_stats:["光属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["累势 Lv.2", "◇1 猛击 Lv.1", "◇3 聚能 Lv.1", "◇5 超限会心率 Lv.2"],set:"无套装效果",sources:["烈炎之佑", "长风之护"],slot:"武器",icon:"assets/equip/19.png"},
+      {id:20,name:"日灼荒路",element:"火",main_stats:["火属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 丰体 Lv.1", "◇2 劲贯 Lv.1"],set:"隙间锐影",sources:["长风之护"],slot:"耳环",icon:"assets/equip/20.png"},
+      {id:21,name:"幽月印",element:"地",main_stats:["地属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 丰体 Lv.1", "◇3 劲贯 Lv.1"],set:"隙间锐影",sources:["长风之护"],slot:"耳环",icon:"assets/equip/21.png"},
+      {id:22,name:"深葬之渊",element:"水",main_stats:["水属性伤害增幅 +4.5%", "破韧值 +23"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1"],set:"隙间锐影",sources:["长风之护"],slot:"耳环",icon:"assets/equip/22.png"},
+      {id:23,name:"青霄奏鸣",element:"无",main_stats:["防御 +18"],traits:["丰体 Lv.2", "◇1 生息 Lv.1", "◇2 劲贯 Lv.1"],set:"隙间锐影",sources:["长风之护"],slot:"下装",icon:"assets/equip/23.png"},
+      {id:24,name:"震霆击日",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["生息 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 绝地 Lv.1"],set:"昂扬巡礼",sources:["长风之护"],slot:"戒指",icon:"assets/equip/24.png"},
+      {id:25,name:"宵时见月",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 劲贯 Lv.1", "◇2 贯击·增伤 Lv.1", "◇5 殊死 Lv.1"],set:"昂扬巡礼",sources:["长风之护"],slot:"戒指",icon:"assets/equip/25.png"},
+      {id:26,name:"山骨",element:"地",main_stats:["地属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["丰体 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 绝地 Lv.1"],set:"昂扬巡礼",sources:["长风之护"],slot:"戒指",icon:"assets/equip/26.png"},
+      {id:27,name:"扬戈之意",element:"无",main_stats:["生命 +390"],traits:["坚守 Lv.2", "◇1 猛击 Lv.1", "◇4 殊死 Lv.2"],set:"昂扬巡礼",sources:["长风之护"],slot:"上装",icon:"assets/equip/27.png"},
+      {id:28,name:"云啸风吟",element:"风",main_stats:["风属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["超限强度 Lv.2", "◇1 累势 Lv.1", "◇3 强袭·增伤 Lv.1", "◇4 贯击·增伤 Lv.2"],set:"无套装效果",sources:["长风之护"],slot:"武器",icon:"assets/equip/28.png"},
+      {id:29,name:"圣辉回响",element:"光",main_stats:["光属性伤害增幅 +4.5%", "治疗加成 +5.0%"],traits:["生息 Lv.2", "◇1 丰体 Lv.1", "◇2 壁立 Lv.1"],set:"愈伤的慈悲",sources:["厚岩之盾"],slot:"耳环",icon:"assets/equip/29.png"},
+      {id:30,name:"树海同契",element:"木",main_stats:["木属性伤害增幅 +4.5%", "治疗加成 +5.0%"],traits:["壁立 Lv.2", "◇1 丰体 Lv.1", "◇2 累势 Lv.1", "◇3 疾转 Lv.1", "◇6 雄发 Lv.2"],set:"愈伤的慈悲",sources:["厚岩之盾"],slot:"耳环",icon:"assets/equip/30.png"},
+      {id:31,name:"涌泉之礼",element:"水",main_stats:["水属性伤害增幅 +4.5%", "治疗加成 +5.0%"],traits:["丰体 Lv.2", "◇1 壁立 Lv.1", "◇3 聚能 Lv.1", "◇6 坚守 Lv.3"],set:"愈伤的慈悲",sources:["厚岩之盾"],slot:"耳环",icon:"assets/equip/31.png"},
+      {id:32,name:"朝露之嬉",element:"无",main_stats:["防御 +18"],traits:["壁立 Lv.2", "◇1 累势 Lv.1", "◇2 丰体 Lv.1", "◇3 聚能 Lv.1", "◇6 雄发 Lv.2"],set:"愈伤的慈悲",sources:["厚岩之盾"],slot:"下装",icon:"assets/equip/32.png"},
+      {id:33,name:"琉璃卷云",element:"风",main_stats:["风属性伤害增幅 +4.5%", "超限强度 +40"],traits:["生息 Lv.2", "◇1 超限强度 Lv.1", "◇4 超限·重锋 Lv.1"],set:"长空协奏",sources:["厚岩之盾"],slot:"戒指",icon:"assets/equip/33.png"},
+      {id:34,name:"火华之绽",element:"火",main_stats:["火属性伤害增幅 +4.5%", "超限强度 +40"],traits:["坚守 Lv.2", "◇1 生息 Lv.1", "◇3 绝地 Lv.1", "◇4 超限强度 Lv.2"],set:"长空协奏",sources:["厚岩之盾"],slot:"戒指",icon:"assets/equip/34.png"},
+      {id:35,name:"星云同声",element:"无",main_stats:["生命 +390"],traits:["坚守 Lv.2", "◇1 超限强度 Lv.1"],set:"长空协奏",sources:["厚岩之盾"],slot:"上装",icon:"assets/equip/35.png"},
+      {id:36,name:"无瑕重刃",element:"无属性",main_stats:["无属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 疾转 Lv.1", "◇3 坚守 Lv.2", "◇4 超限强度 Lv.3", "◇6 强袭·增伤 Lv.1"],set:"无套装效果",sources:["厚岩之盾"],slot:"武器",icon:"assets/equip/36.png"},
+      {id:37,name:"迅霆断岳",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1"],set:"无套装效果",sources:["厚岩之盾"],slot:"武器",icon:"assets/equip/37.png"},
+      {id:38,name:"冥夜摧心",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇1 强袭·增伤 Lv.1", "◇2 贯击·增伤 Lv.1"],set:"摧锋",sources:["常青之庇"],slot:"戒指",icon:"assets/equip/38.png"},
+      {id:39,name:"惊霆的判罚",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 雄发 Lv.1"],set:"摧锋",sources:["常青之庇"],slot:"戒指",icon:"assets/equip/39.png"},
+      {id:40,name:"乘风长行",element:"风",main_stats:["风属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇2 贯击·增伤 Lv.1"],set:"摧锋",sources:["常青之庇"],slot:"戒指",icon:"assets/equip/40.png"},
+      {id:41,name:"破阻长歌",element:"无",main_stats:["生命 +390"],traits:["生息 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1"],set:"摧锋",sources:["常青之庇"],slot:"上装",icon:"assets/equip/41.png"},
+      {id:42,name:"耀阳的征途",element:"火",main_stats:["火属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["坚守 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 贯击·增伤 Lv.1"],set:"藏锋破势",sources:["常青之庇"],slot:"耳环",icon:"assets/equip/42.png"},
+      {id:43,name:"彼岸之影",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["丰体 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 锐守 Lv.1", "◇4 劲贯·累势 Lv.1"],set:"藏锋破势",sources:["常青之庇"],slot:"耳环",icon:"assets/equip/43.png"},
+      {id:44,name:"曙光坠临",element:"光",main_stats:["光属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["坚守 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 锐守 Lv.1"],set:"藏锋破势",sources:["常青之庇"],slot:"耳环",icon:"assets/equip/44.png"},
+      {id:45,name:"勇者的篇章",element:"无",main_stats:["防御 +18"],traits:["丰体 Lv.2", "◇1 猛击 Lv.1", "◇2 锐守 Lv.1"],set:"藏锋破势",sources:["常青之庇"],slot:"下装",icon:"assets/equip/45.png"},
+      {id:46,name:"凌空",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["劲贯 Lv.2", "◇1 星移·劲贯 Lv.1", "◇4 锐守 Lv.2"],set:"无套装效果",sources:["常青之庇"],slot:"武器",icon:"assets/equip/46.png"},
+      {id:47,name:"古木之谕",element:"木",main_stats:["木属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["丰体 Lv.2", "◇2 生息 Lv.1", "◇4 疾转 Lv.1"],set:"无套装效果",sources:["常青之庇", "丘薮之陲"],slot:"武器",icon:"assets/equip/47.png"},
+      {id:48,name:"日月轮转",element:"光",main_stats:["光属性伤害增幅 +4.5%", "生命 +4.3%"],traits:["猛击 Lv.2", "◇1 累势 Lv.1", "◇2 疾转 Lv.1", "◇5 聚能 Lv.1", "◇6 劲贯 Lv.2"],set:"复奏之章",sources:["湍流之守"],slot:"耳环",icon:"assets/equip/48.png"},
+      {id:49,name:"翠之息",element:"木",main_stats:["木属性伤害增幅 +4.5%", "生命 +4.3%"],traits:["生息 Lv.2", "◇1 丰体 Lv.1", "◇3 聚能 Lv.1", "◇4 壁立 Lv.2"],set:"复奏之章",sources:["湍流之守"],slot:"耳环",icon:"assets/equip/49.png"},
+      {id:50,name:"星息之光",element:"无",main_stats:["防御 +18"],traits:["累势 Lv.2", "◇2 生息 Lv.1", "◇3 聚能 Lv.1", "◇5 坚守 Lv.3"],set:"复奏之章",sources:["湍流之守"],slot:"下装",icon:"assets/equip/50.png"},
+      {id:51,name:"绿野风吟",element:"风",main_stats:["风属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["超限强度 Lv.2", "◇1 超限会心率 Lv.1", "◇2 强袭·增伤 Lv.1", "◇6 贯击·增伤 Lv.2"],set:"星月齐音",sources:["湍流之守"],slot:"戒指",icon:"assets/equip/51.png"},
+      {id:52,name:"冰河骤断",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["超限会心率 Lv.2", "◇1 疾转 Lv.1", "◇4 绝地 Lv.2", "◇5 凶蚀 Lv.2"],set:"星月齐音",sources:["湍流之守"],slot:"戒指",icon:"assets/equip/52.png"},
+      {id:53,name:"雷羽疾歌",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "冷却缩减 +1.2%"],traits:["超限强度 Lv.2", "◇1 超限会心率 Lv.1", "◇2 强袭·增伤 Lv.1", "◇6 星移·超限 Lv.2"],set:"星月齐音",sources:["湍流之守"],slot:"戒指",icon:"assets/equip/53.png"},
+      {id:54,name:"巡星之风",element:"无",main_stats:["生命 +390"],traits:["坚守 Lv.2", "◇1 超限强度 Lv.1", "◇2 累势 Lv.1"],set:"星月齐音",sources:["湍流之守"],slot:"上装",icon:"assets/equip/54.png"},
+      {id:55,name:"峰折川断",element:"地",main_stats:["地属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇1 殊死 Lv.1", "◇2 绝地 Lv.1"],set:"无套装效果",sources:["湍流之守"],slot:"武器",icon:"assets/equip/55.png"},
+      {id:56,name:"星河回澜",element:"光",main_stats:["光属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["生息 Lv.2", "◇1 猛击 Lv.1", "◇4 劲贯 Lv.2"],set:"复奏之章",sources:["严寒之屏"],slot:"戒指",icon:"assets/equip/56.png"},
+      {id:57,name:"青之生",element:"木",main_stats:["木属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["丰体 Lv.2", "◇1 壁立 Lv.1", "◇2 聚能 Lv.1"],set:"复奏之章",sources:["严寒之屏"],slot:"戒指",icon:"assets/equip/57.png"},
+      {id:58,name:"星息流转",element:"无",main_stats:["生命 +390"],traits:["累势 Lv.2", "◇2 疾转 Lv.1", "◇3 聚能 Lv.1", "◇5 坚守 Lv.3"],set:"复奏之章",sources:["严寒之屏"],slot:"上装",icon:"assets/equip/58.png"},
+      {id:59,name:"静聆森音",element:"风",main_stats:["风属性伤害增幅 +4.5%", "超限强度 +40"],traits:["超限会心率 Lv.2", "◇1 贯击·增伤 Lv.1", "◇6 强袭·增伤 Lv.2"],set:"星月齐音",sources:["严寒之屏"],slot:"耳环",icon:"assets/equip/59.png"},
+      {id:60,name:"寒月坠枝",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "超限强度 +40"],traits:["累势 Lv.2", "◇1 疾转 Lv.1", "◇2 超限强度 Lv.1", "◇5 凶蚀 Lv.1"],set:"星月齐音",sources:["严寒之屏"],slot:"耳环",icon:"assets/equip/60.png"},
+      {id:61,name:"逐霆猎响",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "超限强度 +40"],traits:["凶蚀 Lv.2", "◇1 超限会心率 Lv.1", "◇2 星移·超限 Lv.1"],set:"星月齐音",sources:["严寒之屏"],slot:"耳环",icon:"assets/equip/61.png"},
+      {id:62,name:"齐律之履",element:"无",main_stats:["防御 +18"],traits:["超限会心率 Lv.2", "◇1 凶蚀 Lv.1", "◇2 疾转 Lv.1"],set:"星月齐音",sources:["严寒之屏"],slot:"下装",icon:"assets/equip/62.png"},
+      {id:63,name:"霜雪万年",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "超限强度 +40"],traits:["超限强度 Lv.2", "◇2 超限会心率 Lv.1", "◇4 绝地 Lv.1"],set:"无套装效果",sources:["严寒之屏"],slot:"武器",icon:"assets/equip/63.png"},
+      {id:64,name:"不熄的炎光",element:"火",main_stats:["火属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 疾转 Lv.1", "◇3 坚守 Lv.2", "◇4 超限强度 Lv.3", "◇6 强袭·增伤 Lv.1"],set:"无套装效果",sources:["严寒之屏"],slot:"武器",icon:"assets/equip/64.png"},
+      {id:65,name:"赤痕余烬",element:"火",main_stats:["火属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 壁立 Lv.1", "◇4 星移·劲贯 Lv.1"],set:"隙间锐影",sources:["日月之捍"],slot:"戒指",icon:"assets/equip/65.png"},
+      {id:66,name:"寒日照",element:"地",main_stats:["地属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 壁立 Lv.1", "◇4 星移·劲贯 Lv.1"],set:"隙间锐影",sources:["日月之捍"],slot:"戒指",icon:"assets/equip/66.png"},
+      {id:67,name:"沉溺之崖",element:"水",main_stats:["水属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["猛击 Lv.2", "◇1 丰体 Lv.1", "◇4 星移·劲贯 Lv.1"],set:"隙间锐影",sources:["日月之捍"],slot:"戒指",icon:"assets/equip/67.png"},
+      {id:68,name:"青霄决意",element:"无",main_stats:["生命 +390"],traits:["生息 Lv.2", "◇1 累势 Lv.1", "◇2 劲贯 Lv.1"],set:"隙间锐影",sources:["日月之捍"],slot:"上装",icon:"assets/equip/68.png"},
+      {id:69,name:"雷唳九霄",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["坚守 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 殊死 Lv.1"],set:"昂扬巡礼",sources:["日月之捍"],slot:"耳环",icon:"assets/equip/69.png"},
+      {id:70,name:"宵时见花",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["劲贯 Lv.2", "◇1 锐守 Lv.1", "◇2 贯击·增伤 Lv.1"],set:"昂扬巡礼",sources:["日月之捍"],slot:"耳环",icon:"assets/equip/70.png"},
+      {id:71,name:"石心",element:"地",main_stats:["地属性伤害增幅 +4.5%", "暴击伤害 +3.6%"],traits:["坚守 Lv.2", "◇1 劲贯伤害 Lv.1", "◇2 殊死 Lv.1"],set:"昂扬巡礼",sources:["日月之捍"],slot:"耳环",icon:"assets/equip/71.png"},
+      {id:72,name:"凯行之声",element:"无",main_stats:["防御 +18"],traits:["丰体 Lv.2", "◇1 猛击 Lv.1", "◇4 殊死 Lv.2"],set:"昂扬巡礼",sources:["日月之捍"],slot:"下装",icon:"assets/equip/72.png"},
+      {id:73,name:"无光低语",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "超限强度 +40"],traits:["超限强度 Lv.2", "◇2 超限会心率 Lv.1", "◇4 累势 Lv.1"],set:"无套装效果",sources:["日月之捍"],slot:"武器",icon:"assets/equip/73.png"},
+      {id:74,name:"锐利之心",element:"无属性",main_stats:["无属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["壁立 Lv.2", "◇1 坚守 Lv.1", "◇2 丰体 Lv.1", "◇4 猛击 Lv.2"],set:"陷阵勇志",sources:["急炽之御"],slot:"耳环",icon:"assets/equip/74.png"},
+      {id:75,name:"林间祈语",element:"风",main_stats:["风属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["坚守 Lv.2", "◇1 累势 Lv.1", "◇2 聚能 Lv.1"],set:"陷阵勇志",sources:["急炽之御", "丘薮之陲"],slot:"戒指",icon:"assets/equip/75.png"},
+      {id:76,name:"光之祷告",element:"光",main_stats:["光属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["累势 Lv.2", "◇1 坚守 Lv.2", "◇2 贯击·增伤 Lv.1"],set:"陷阵勇志",sources:["急炽之御"],slot:"戒指",icon:"assets/equip/76.png"},
+      {id:77,name:"炽天穹",element:"火",main_stats:["火属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["坚守 Lv.2", "◇1 累势 Lv.1", "◇2 聚能 Lv.1"],set:"陷阵勇志",sources:["急炽之御"],slot:"戒指",icon:"assets/equip/77.png"},
+      {id:78,name:"碎雪之晶",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["坚守 Lv.2", "◇1 猛击 Lv.1", "◇2 聚能 Lv.1", "◇4 累势 Lv.2"],set:"陷阵勇志",sources:["急炽之御"],slot:"戒指",icon:"assets/equip/78.png"},
+      {id:79,name:"归律之诗",element:"无",main_stats:["生命 +390"],traits:["坚守 Lv.2", "◇1 壁立 Lv.1", "◇2 丰体 Lv.2", "◇4 累势 Lv.2"],set:"陷阵勇志",sources:["急炽之御"],slot:"上装",icon:"assets/equip/79.png"},
+      {id:80,name:"裂隙",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["丰体 Lv.2", "◇1 壁立 Lv.1", "◇2 坚守 Lv.1", "◇4 聚能 Lv.1"],set:"陷阵勇志",sources:["急炽之御"],slot:"耳环",icon:"assets/equip/80.png"},
+      {id:81,name:"负岳之印",element:"地",main_stats:["地属性伤害增幅 +4.5%", "防御 +4.6%"],traits:["累势 Lv.2", "◇1 猛击 Lv.2", "◇3 疾转 Lv.1", "◇4 聚能 Lv.2"],set:"行旅磨锋",sources:["急炽之御"],slot:"耳环",icon:"assets/equip/81.png"},
+      {id:82,name:"惊涛拍壁",element:"水",main_stats:["水属性伤害增幅 +4.5%", "生命 +4.3%"],traits:["生息 Lv.2", "◇1 壁立 Lv.1", "◇2 丰体 Lv.1", "◇6 坚守 Lv.3"],set:"行旅磨锋",sources:["急炽之御"],slot:"耳环",icon:"assets/equip/82.png"},
+      {id:83,name:"战意征痕",element:"无",main_stats:["防御 +18"],traits:["累势 Lv.2", "◇1 丰体 Lv.1", "◇2 猛击 Lv.1", "◇4 雄发 Lv.1"],set:"行旅磨锋",sources:["急炽之御"],slot:"下装",icon:"assets/equip/83.png"},
+      {id:84,name:"暗华缭乱",element:"暗",main_stats:["暗属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["猛击 Lv.2", "◇1 锐守 Lv.1", "◇4 劲贯 Lv.2", "◇6 劲贯·累势 Lv.1"],set:"无套装效果",sources:["急炽之御"],slot:"武器",icon:"assets/equip/84.png"},
+      {id:85,name:"破晓之光",element:"光",main_stats:["光属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["劲贯 Lv.2", "◇1 星移·劲贯 Lv.1", "◇4 锐守 Lv.2"],set:"无套装效果",sources:["急炽之御"],slot:"武器",icon:"assets/equip/85.png"},
+      {id:86,name:"英勇守望",element:"无属性",main_stats:["无属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["坚守 Lv.2", "◇1 猛击 Lv.1", "◇2 聚能 Lv.1", "◇4 累势 Lv.2"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"戒指",icon:"assets/equip/86.png"},
+      {id:87,name:"光之颂歌",element:"光",main_stats:["光属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["坚守 Lv.2", "◇1 壁立 Lv.1", "◇2 贯击·增伤 Lv.1", "◇4 聚能 Lv.1"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"耳环",icon:"assets/equip/87.png"},
+      {id:88,name:"灼长空",element:"火",main_stats:["火属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["丰体 Lv.2", "◇1 壁立 Lv.1", "◇2 坚守 Lv.1", "◇4 聚能 Lv.1"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"耳环",icon:"assets/equip/88.png"},
+      {id:89,name:"陨霜之花",element:"冰",main_stats:["冰属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["壁立 Lv.2", "◇1 坚守 Lv.1", "◇2 丰体 Lv.1", "◇4 猛击 Lv.2"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"耳环",icon:"assets/equip/89.png"},
+      {id:90,name:"归律之音",element:"无",main_stats:["防御 +18"],traits:["坚守 Lv.2", "◇1 累势 Lv.1", "◇2 猛击 Lv.1", "◇3 壁立 Lv.1", "◇5 丰体 Lv.2"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"下装",icon:"assets/equip/90.png"},
+      {id:91,name:"碎星",element:"雷",main_stats:["雷属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["坚守 Lv.2", "◇1 累势 Lv.1", "◇2 聚能 Lv.1"],set:"陷阵勇志",sources:["丘薮之陲"],slot:"戒指",icon:"assets/equip/91.png"},
+      {id:92,name:"磐途遗痕",element:"地",main_stats:["地属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["生息 Lv.2", "◇1 壁立 Lv.1", "◇4 聚能 Lv.2", "◇5 丰体 Lv.3"],set:"行旅磨锋",sources:["丘薮之陲"],slot:"戒指",icon:"assets/equip/92.png"},
+      {id:93,name:"巨浪击天",element:"水",main_stats:["水属性伤害增幅 +4.5%", "能量回复增幅 +3.7%"],traits:["生息 Lv.2", "◇2 丰体 Lv.2", "◇4 猛击 Lv.2"],set:"行旅磨锋",sources:["丘薮之陲"],slot:"戒指",icon:"assets/equip/93.png"},
+      {id:94,name:"战风盈身",element:"无",main_stats:["生命 +390"],traits:["丰体 Lv.2", "◇1 壁立 Lv.1", "◇2 雄发 Lv.1"],set:"行旅磨锋",sources:["丘薮之陲"],slot:"上装",icon:"assets/equip/94.png"},
+      {id:95,name:"潮鸣之声",element:"水",main_stats:["水属性伤害增幅 +4.5%", "攻击 +3.7%"],traits:["生息 Lv.2", "◇1 殊死 Lv.1", "◇2 绝地 Lv.1"],set:"无套装效果",sources:["丘薮之陲"],slot:"武器",icon:"assets/equip/95.png"}
+    ];
+
+    const TRAIT_LEVELS = {"丰体": [{"lv": 1, "effect": "生命值提高3.5%"}, {"lv": 2, "effect": "生命值提高4.5%"}, {"lv": 3, "effect": "生命值提高6%"}, {"lv": 4, "effect": "生命值提高8.5%"}, {"lv": 5, "effect": "生命值提高12%"}, {"lv": 6, "effect": "生命值提高16.5%"}, {"lv": 7, "effect": "生命值提高21.5%"}, {"lv": 8, "effect": "生命值提高26.5%"}, {"lv": 9, "effect": "生命值提高30.5%"}, {"lv": 10, "effect": "生命值提高34%"}, {"lv": 11, "effect": "生命值提高36.5%"}, {"lv": 12, "effect": "生命值提高38%"}, {"lv": 13, "effect": "生命值提高39%"}, {"lv": 14, "effect": "生命值提高40%"}, {"lv": 15, "effect": "生命值提高41%"}], "凶蚀": [{"lv": 1, "effect": "生命值降低1%，防御穿透提高3.5%"}, {"lv": 2, "effect": "生命值降低1.5%，防御穿透提高4.5%"}, {"lv": 3, "effect": "生命值降低2%，防御穿透提高6%"}, {"lv": 4, "effect": "生命值降低2.5%，防御穿透提高8%"}, {"lv": 5, "effect": "生命值降低3%，防御穿透提高10.5%"}, {"lv": 6, "effect": "生命值降低3.5%，防御穿透提高13.5%"}, {"lv": 7, "effect": "生命值降低4%，防御穿透提高16%"}, {"lv": 8, "effect": "生命值降低4.5%，防御穿透提高18%"}, {"lv": 9, "effect": "生命值降低5%，防御穿透提高20%"}, {"lv": 10, "effect": "生命值降低5.5%，防御穿透提高22%"}], "劲贯": [{"lv": 1, "effect": "暴击率提高2%"}, {"lv": 2, "effect": "暴击率提高2.5%"}, {"lv": 3, "effect": "暴击率提高3.5%"}, {"lv": 4, "effect": "暴击率提高5%"}, {"lv": 5, "effect": "暴击率提高7.5%"}, {"lv": 6, "effect": "暴击率提高10%"}, {"lv": 7, "effect": "暴击率提高12.5%"}, {"lv": 8, "effect": "暴击率提高16%"}, {"lv": 9, "effect": "暴击率提高18.5%"}, {"lv": 10, "effect": "暴击率提高20.5%"}, {"lv": 11, "effect": "暴击率提高22%"}, {"lv": 12, "effect": "暴击率提高23%"}, {"lv": 13, "effect": "暴击率提高24%"}, {"lv": 14, "effect": "暴击率提高25%"}, {"lv": 15, "effect": "暴击率提高26%"}], "劲贯·累势": [{"lv": 1, "effect": "携带者普攻触发暴击时，自身攻击力提高1%，暴击伤害提高1.5%，持续15秒，可叠加5层。"}, {"lv": 2, "effect": "携带者普攻触发暴击时，自身攻击力提高2%，暴击伤害提高3%，持续15秒，可叠加5层。"}, {"lv": 3, "effect": "携带者普攻触发暴击时，自身攻击力提高3%，暴击伤害提高5%，持续15秒，可叠加5层。"}], "劲贯伤害": [{"lv": 1, "effect": "暴击伤害提高4%"}, {"lv": 2, "effect": "暴击伤害提高5%"}, {"lv": 3, "effect": "暴击伤害提高7%"}, {"lv": 4, "effect": "暴击伤害提高10%"}, {"lv": 5, "effect": "暴击伤害提高15%"}, {"lv": 6, "effect": "暴击伤害提高20%"}, {"lv": 7, "effect": "暴击伤害提高25%"}, {"lv": 8, "effect": "暴击伤害提高32%"}, {"lv": 9, "effect": "暴击伤害提高37%"}, {"lv": 10, "effect": "暴击伤害提高41%"}, {"lv": 11, "effect": "暴击伤害提高44%"}, {"lv": 12, "effect": "暴击伤害提高46%"}, {"lv": 13, "effect": "暴击伤害提高48%"}, {"lv": 14, "effect": "暴击伤害提高50%"}, {"lv": 15, "effect": "暴击伤害提高52%"}], "坚守": [{"lv": 1, "effect": "防御力提高7%"}, {"lv": 2, "effect": "防御力提高9%"}, {"lv": 3, "effect": "防御力提高12%"}, {"lv": 4, "effect": "防御力提高17%"}, {"lv": 5, "effect": "防御力提高24%"}, {"lv": 6, "effect": "防御力提高33%"}, {"lv": 7, "effect": "防御力提高42.5%"}, {"lv": 8, "effect": "防御力提高52.5%"}, {"lv": 9, "effect": "防御力提高61%"}, {"lv": 10, "effect": "防御力提高68%"}, {"lv": 11, "effect": "防御力提高73%"}, {"lv": 12, "effect": "防御力提高75%"}, {"lv": 13, "effect": "防御力提高77%"}, {"lv": 14, "effect": "防御力提高78.5%"}, {"lv": 15, "effect": "防御力提高80%"}], "壁立": [{"lv": 1, "effect": "防御力提高30点"}, {"lv": 2, "effect": "防御力提高40点"}, {"lv": 3, "effect": "防御力提高55点"}, {"lv": 4, "effect": "防御力提高75点"}, {"lv": 5, "effect": "防御力提高105点"}, {"lv": 6, "effect": "防御力提高150点"}, {"lv": 7, "effect": "防御力提高195点"}, {"lv": 8, "effect": "防御力提高235点"}, {"lv": 9, "effect": "防御力提高275点"}, {"lv": 10, "effect": "防御力提高305点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}, {"lv": 11, "effect": "防御力提高330点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}, {"lv": 12, "effect": "防御力提高340点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}, {"lv": 13, "effect": "防御力提高350点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}, {"lv": 14, "effect": "防御力提高360点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}, {"lv": 15, "effect": "防御力提高370点。携带者受到伤害时，自身攻击力提高2.5%，持续15秒，可叠加4层。"}], "强袭·增伤": [{"lv": 1, "effect": "星鸣技与星决技伤害提高3.5%"}, {"lv": 2, "effect": "星鸣技与星决技伤害提高4.5%"}, {"lv": 3, "effect": "星鸣技与星决技伤害提高6%"}, {"lv": 4, "effect": "星鸣技与星决技伤害提高8%"}, {"lv": 5, "effect": "星鸣技与星决技伤害提高10%"}, {"lv": 6, "effect": "星鸣技与星决技伤害提高13%"}, {"lv": 7, "effect": "星鸣技与星决技伤害提高16%"}, {"lv": 8, "effect": "星鸣技与星决技伤害提高18.5%"}, {"lv": 9, "effect": "星鸣技与星决技伤害提高20%"}, {"lv": 10, "effect": "星鸣技与星决技伤害提高22%"}], "星移·劲贯": [{"lv": 1, "effect": "携带者入场时，自身暴击率提高3.5%，暴击伤害提高7%，持续15秒。"}, {"lv": 2, "effect": "携带者入场时，自身暴击率提高5%，暴击伤害提高10%，持续15秒。"}, {"lv": 3, "effect": "携带者入场时，自身暴击率提高7%，暴击伤害提高14%，持续15秒。"}, {"lv": 4, "effect": "携带者入场时，自身暴击率提高9%，暴击伤害提高18%，持续15秒。"}, {"lv": 5, "effect": "携带者入场时，自身暴击率提高10%，暴击伤害提高20%，持续15秒。"}, {"lv": 6, "effect": "携带者入场时，自身暴击率提高11%，暴击伤害提高22%，持续15秒。"}], "星移·超限": [{"lv": 1, "effect": "携带者入场时，自身超限强度提高60点，超限会心率提高3%，持续15秒。"}, {"lv": 2, "effect": "携带者入场时，自身超限强度提高85点，超限会心率提高4%，持续15秒。"}, {"lv": 3, "effect": "携带者入场时，自身超限强度提高115点，超限会心率提高5%，持续15秒。"}, {"lv": 4, "effect": "携带者入场时，自身超限强度提高150点，超限会心率提高7%，持续15秒。"}, {"lv": 5, "effect": "携带者入场时，自身超限强度提高175点，超限会心率提高8%，持续15秒。"}, {"lv": 6, "effect": "携带者入场时，自身超限强度提高190点，超限会心率提高10%，持续15秒。"}], "殊死": [{"lv": 1, "effect": "防御力降低1%，暴击率提高2.5%"}, {"lv": 2, "effect": "防御力降低1.5%，暴击率提高3%"}, {"lv": 3, "effect": "防御力降低2%，暴击率提高4%"}, {"lv": 4, "effect": "防御力降低2.5%，暴击率提高6%"}, {"lv": 5, "effect": "防御力降低3%，暴击率提高9%"}, {"lv": 6, "effect": "防御力降低3.5%，暴击率提高13%"}, {"lv": 7, "effect": "防御力降低4%，暴击率提高18.5%"}, {"lv": 8, "effect": "防御力降低4.5%，暴击率提高20%"}, {"lv": 9, "effect": "防御力降低5%，暴击率提高21%"}, {"lv": 10, "effect": "防御力降低5.5%，暴击率提高22%"}], "猛击": [{"lv": 1, "effect": "攻击力提高3.5%"}, {"lv": 2, "effect": "攻击力提高4.5%"}, {"lv": 3, "effect": "攻击力提高5.8%"}, {"lv": 4, "effect": "攻击力提高8%"}, {"lv": 5, "effect": "攻击力提高11.5%"}, {"lv": 6, "effect": "攻击力提高15%"}, {"lv": 7, "effect": "攻击力提高20%"}, {"lv": 8, "effect": "攻击力提高25%"}, {"lv": 9, "effect": "攻击力提高29%"}, {"lv": 10, "effect": "攻击力提高33%"}, {"lv": 11, "effect": "攻击力提高35%"}, {"lv": 12, "effect": "攻击力提高37%"}, {"lv": 13, "effect": "攻击力提高38%"}, {"lv": 14, "effect": "攻击力提高39%"}, {"lv": 15, "effect": "攻击力提高40%"}], "生息": [{"lv": 1, "effect": "生命值提高300点"}, {"lv": 2, "effect": "生命值提高400点"}, {"lv": 3, "effect": "生命值提高550点"}, {"lv": 4, "effect": "生命值提高750点"}, {"lv": 5, "effect": "生命值提高1050点"}, {"lv": 6, "effect": "生命值提高1500点"}, {"lv": 7, "effect": "生命值提高1950点"}, {"lv": 8, "effect": "生命值提高2350点"}, {"lv": 9, "effect": "生命值提高2750点"}, {"lv": 10, "effect": "生命值提高3050点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}, {"lv": 11, "effect": "生命值提高3300点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}, {"lv": 12, "effect": "生命值提高3400点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}, {"lv": 13, "effect": "生命值提高3500点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}, {"lv": 14, "effect": "生命值提高3600点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}, {"lv": 15, "effect": "生命值提高3700点。携带者生命值低于20%时，获得等同于自身生命值上限10%的护盾，冷却20秒。"}], "疾转": [{"lv": 1, "effect": "星鸣技冷却时间减少1.5%"}, {"lv": 2, "effect": "星鸣技冷却时间减少2%"}, {"lv": 3, "effect": "星鸣技冷却时间减少2.5%"}, {"lv": 4, "effect": "星鸣技冷却时间减少3.5%"}, {"lv": 5, "effect": "星鸣技冷却时间减少4.5%"}, {"lv": 6, "effect": "星鸣技冷却时间减少6%"}, {"lv": 7, "effect": "星鸣技冷却时间减少7.5%"}, {"lv": 8, "effect": "星鸣技冷却时间减少8.5%"}, {"lv": 9, "effect": "星鸣技冷却时间减少9.5%"}, {"lv": 10, "effect": "星鸣技冷却时间减少10%"}], "累势": [{"lv": 1, "effect": "攻击力提高40点"}, {"lv": 2, "effect": "攻击力提高50点"}, {"lv": 3, "effect": "攻击力提高70点"}, {"lv": 4, "effect": "攻击力提高100点"}, {"lv": 5, "effect": "攻击力提高140点"}, {"lv": 6, "effect": "攻击力提高190点"}, {"lv": 7, "effect": "攻击力提高240点"}, {"lv": 8, "effect": "攻击力提高300点"}, {"lv": 9, "effect": "攻击力提高350点"}, {"lv": 10, "effect": "攻击力提高390点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}, {"lv": 11, "effect": "攻击力提高420点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}, {"lv": 12, "effect": "攻击力提高430点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}, {"lv": 13, "effect": "攻击力提高440点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}, {"lv": 14, "effect": "攻击力提高450点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}, {"lv": 15, "effect": "攻击力提高460点。携带者造成伤害时，自身造成的伤害提高1.2%，持续15秒，可叠加10层。"}], "绝地": [{"lv": 1, "effect": "携带者触发完美闪避时，自身攻击力提高2%，持续15秒，可叠加3层。"}, {"lv": 2, "effect": "携带者触发完美闪避时，自身攻击力提高3%，持续15秒，可叠加3层。"}, {"lv": 3, "effect": "携带者触发完美闪避时，自身攻击力提高4%，持续15秒，可叠加3层。"}, {"lv": 4, "effect": "携带者触发完美闪避时，自身攻击力提高5.5%，持续15秒，可叠加3层。"}, {"lv": 5, "effect": "携带者触发完美闪避时，自身攻击力提高6.5%，持续15秒，可叠加3层。"}, {"lv": 6, "effect": "携带者触发完美闪避时，自身攻击力提高7.5%，持续15秒，可叠加3层。"}], "聚能": [{"lv": 1, "effect": "星决蓄能恢复速度提高3%"}, {"lv": 2, "effect": "星决蓄能恢复速度提高4%"}, {"lv": 3, "effect": "星决蓄能恢复速度提高5%"}, {"lv": 4, "effect": "星决蓄能恢复速度提高7%"}, {"lv": 5, "effect": "星决蓄能恢复速度提高9.5%"}, {"lv": 6, "effect": "星决蓄能恢复速度提高12%"}, {"lv": 7, "effect": "星决蓄能恢复速度提高15%"}, {"lv": 8, "effect": "星决蓄能恢复速度提高17%"}, {"lv": 9, "effect": "星决蓄能恢复速度提高19%"}, {"lv": 10, "effect": "星决蓄能恢复速度提高20%"}], "贯击·增伤": [{"lv": 1, "effect": "普攻与重击伤害提高3.5%"}, {"lv": 2, "effect": "普攻与重击伤害提高4.5%"}, {"lv": 3, "effect": "普攻与重击伤害提高6%"}, {"lv": 4, "effect": "普攻与重击伤害提高8%"}, {"lv": 5, "effect": "普攻与重击伤害提高10%"}, {"lv": 6, "effect": "普攻与重击伤害提高13%"}, {"lv": 7, "effect": "普攻与重击伤害提高16%"}, {"lv": 8, "effect": "普攻与重击伤害提高18.5%"}, {"lv": 9, "effect": "普攻与重击伤害提高20%"}, {"lv": 10, "effect": "普攻与重击伤害提高22%"}], "超限·重锋": [{"lv": 1, "effect": "携带者施放重击时，自身超限强度提高18点，持续15秒，可叠加4层；满层时，自身超限会心率提高3%。"}, {"lv": 2, "effect": "携带者施放重击时，自身超限强度提高36点，持续15秒，可叠加4层；满层时，自身超限会心率提高6%。"}, {"lv": 3, "effect": "携带者施放重击时，自身超限强度提高55点，持续15秒，可叠加4层；满层时，自身超限会心率提高10%。"}], "超限会心率": [{"lv": 1, "effect": "超限会心率提高1.7%"}, {"lv": 2, "effect": "超限会心率提高2.2%"}, {"lv": 3, "effect": "超限会心率提高3%"}, {"lv": 4, "effect": "超限会心率提高4.3%"}, {"lv": 5, "effect": "超限会心率提高6%"}, {"lv": 6, "effect": "超限会心率提高8.2%"}, {"lv": 7, "effect": "超限会心率提高10.5%"}, {"lv": 8, "effect": "超限会心率提高13%"}, {"lv": 9, "effect": "超限会心率提高15%"}, {"lv": 10, "effect": "超限会心率提高17%"}, {"lv": 11, "effect": "超限会心率提高18%"}, {"lv": 12, "effect": "超限会心率提高19%"}, {"lv": 13, "effect": "超限会心率提高20%"}, {"lv": 14, "effect": "超限会心率提高21%"}, {"lv": 15, "effect": "超限会心率提高22%"}], "超限强度": [{"lv": 1, "effect": "超限强度提高30点"}, {"lv": 2, "effect": "超限强度提高35点"}, {"lv": 3, "effect": "超限强度提高50点"}, {"lv": 4, "effect": "超限强度提高70点"}, {"lv": 5, "effect": "超限强度提高100点"}, {"lv": 6, "effect": "超限强度提高130点"}, {"lv": 7, "effect": "超限强度提高170点"}, {"lv": 8, "effect": "超限强度提高210点"}, {"lv": 9, "effect": "超限强度提高245点"}, {"lv": 10, "effect": "超限强度提高270点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}, {"lv": 11, "effect": "超限强度提高290点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}, {"lv": 12, "effect": "超限强度提高300点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}, {"lv": 13, "effect": "超限强度提高310点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}, {"lv": 14, "effect": "超限强度提高320点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}, {"lv": 15, "effect": "超限强度提高330点。携带者造成超限伤害时，自身超限会心率提高10%，持续15秒。"}], "锐守": [{"lv": 1, "effect": "防御力提高5点，暴击伤害提高5%"}, {"lv": 2, "effect": "防御力提高7点，暴击伤害提高7%"}, {"lv": 3, "effect": "防御力提高10点，暴击伤害提高9.5%"}, {"lv": 4, "effect": "防御力提高14点，暴击伤害提高13%"}, {"lv": 5, "effect": "防御力提高19点，暴击伤害提高17%"}, {"lv": 6, "effect": "防御力提高24点，暴击伤害提高22%"}, {"lv": 7, "effect": "防御力提高30点，暴击伤害提高25%"}, {"lv": 8, "effect": "防御力提高35点，暴击伤害提高30%"}, {"lv": 9, "effect": "防御力提高38点，暴击伤害提高32.5%"}, {"lv": 10, "effect": "防御力提高40点，暴击伤害提高35%"}], "雄发": [{"lv": 1, "effect": "生命值提高2%，攻击力提高4.5%"}, {"lv": 2, "effect": "生命值提高3%，攻击力提高6%"}, {"lv": 3, "effect": "生命值提高4%，攻击力提高7.5%"}, {"lv": 4, "effect": "生命值提高5.5%，攻击力提高10.5%"}, {"lv": 5, "effect": "生命值提高7%，攻击力提高13.5%"}, {"lv": 6, "effect": "生命值提高9%，攻击力提高17.5%"}, {"lv": 7, "effect": "生命值提高10.5%，攻击力提高21.5%"}, {"lv": 8, "effect": "生命值提高12.5%，攻击力提高25%"}, {"lv": 9, "effect": "生命值提高13.5%，攻击力提高27.5%"}, {"lv": 10, "effect": "生命值提高15%，攻击力提高30%"}]};
+
+    const traitName = t => t.replace(/^◇\d+\s+/, "").replace(/\s+Lv\.\d+$/, "");
+    const mainName = s => s.replace(/\s+\+[\d.%]+$/, "");
+
+    /* Strip forge prefix & deduplicate commission drops sharing the same dungeon */
+    function normalizeSources(sources) {
+      const map = new Map();
+      sources.forEach(s => {
+        const forgeMatch = s.match(/^家园-锻造铺（([^）]+)）$/);
+        if (forgeMatch) {
+          const dungeon = forgeMatch[1];
+          if (!map.has(dungeon)) map.set(dungeon, { dungeon, isDrop: false, rarity: "" });
+          return;
+        }
+        const dropMatch = s.match(/^日常委托-武器获取（([^\s）]+)\s*(.*)）$/);
+        if (dropMatch) {
+          const dungeon = dropMatch[1];
+          const rarity = (dropMatch[2] || "").trim();
+          map.set(dungeon, { dungeon, isDrop: true, rarity });
+          return;
+        }
+        if (!map.has(s)) map.set(s, { dungeon: s, isDrop: s.startsWith("日常委托"), rarity: "" });
+      });
+      return Array.from(map.values());
+    }
+    function renderSources(sources) {
+      return normalizeSources(sources).map(({ dungeon, isDrop, rarity }) => {
+        const text = isDrop && rarity ? `${dungeon} · ${rarity}` : dungeon;
+        return `<span class="source-tag${isDrop ? " drop" : ""}">${text}</span>`;
+      }).join("");
+    }
+
+    const SLOT_ICONS = {
+      "全部": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`,
+      "武器": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>`,
+      "上装": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`,
+      "下装": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18h-5l-2-10-2 10H5L6 3z"/></svg>`,
+      "耳环": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V12"/><path d="M12 12l4 5-4 4-4-4 4-5z"/></svg>`,
+      "戒指": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 8l3-5 3 5"/></svg>`
+    };
+
+    const RING_SVG = `<svg class="icon-ring-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#b89b6a" stroke-width="0.8" stroke-dasharray="3 5"/><path d="M32 1v5M32 58v5M1 32h5M58 32h5" stroke="#b89b6a" stroke-width="1.1"/></svg>`;
+    const FALLBACK_SVG = `<svg class="icon-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>`;
+
+    function renderIcon(item, size = "md") {
+      const cls = size === "sm" ? "icon-box sm" : size === "lg" ? "icon-box lg" : "icon-box";
+      const ring = size === "sm" ? "" : RING_SVG;
+      if (!item.icon) return `<div class="${cls}" title="${item.name}">${ring}${FALLBACK_SVG}</div>`;
+      return `<div class="${cls}">${ring}<img src="${item.icon}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML=RING_SVG+FALLBACK_SVG" /></div>`;
+    }
+    function renderElem(el) {
+      if (!el || el === "无") return "";
+      return `<span class="elem-tag" data-elem="${el}">${el}</span>`;
+    }
+    function renderSetPill(setName, hideEmpty = true) {
+      if (hideEmpty && setName === "无套装效果") return "";
+      if (setName === "无套装效果") return `<span class="slot-tag">无套装</span>`;
+      return `<span class="set-pill" data-hover-set="${setName}">${setName}</span>`;
+    }
+    function renderStatBar(stat) {
+      const match = stat.match(/^(.*?)(\s+\+[\d.%]+)$/);
+      if (!match) return `<div class="stat-bar"><span class="stat-bar-label">${stat}</span></div>`;
+      return `<div class="stat-bar"><span class="stat-bar-label">${match[1]}</span><span class="stat-bar-val">${match[2].trim()}</span></div>`;
+    }
+    function renderMainStat(stat) {
+      const match = stat.match(/^(.*?)(\s+\+[\d.%]+)$/);
+      if (!match) return `<span class="main-stat">${stat}</span>`;
+      return `<span class="main-stat"><span>${match[1]}</span><span class="stat-val">${match[2].trim()}</span></span>`;
+    }
+    function renderTrait(trait) {
+      const tierMatch = trait.match(/^(◇\d+)\s+(.*)$/);
+      const isBase = !tierMatch;
+      const body = tierMatch ? tierMatch[2] : trait;
+      const lvMatch = body.match(/^(.*?)\s+Lv\.(\d+)$/);
+      const label = lvMatch ? lvMatch[1] : body;
+      const lvNum = lvMatch ? lvMatch[2] : "";
+      const lv = lvNum ? `<span class="trait-lv">Lv.${lvNum}</span>` : "";
+      const tier = tierMatch ? `<span class="trait-tier">${tierMatch[1]}</span>` : "";
+      return `<button type="button" class="trait-stat${isBase ? " is-base" : ""}" data-trait="${label}" data-lv="${lvNum}">${tier}<span>${label}</span>${lv}</button>`;
+    }
+
+    const state = {
+      search: "",
+      set: "",
+      slot: "",
+      elem: "",
+      main: "",
+      source: "",
+      chips: new Set(),
+      view: "grid"
+    };
+
+    /* DOM Refs */
+    const elSearchBox = document.getElementById("search-box");
+    const elSearch = document.getElementById("search");
+    const elSearchClear = document.getElementById("search-clear");
+    const elSlotRail = document.getElementById("slot-rail");
+    const elSetRibbon = document.getElementById("set-ribbon");
+    const elElemMatrix = document.getElementById("elem-matrix");
+    const elMainMatrix = document.getElementById("main-matrix");
+    const elChips = document.getElementById("chips");
+    const elSourceMatrix = document.getElementById("source-matrix");
+    const elActiveStrip = document.getElementById("active-filters");
+    const elActivePills = document.getElementById("active-pills");
+    const elReset = document.getElementById("reset");
+    const elEmptyReset = document.getElementById("empty-reset");
+    const elCards = document.getElementById("cards");
+    const elTableWrap = document.getElementById("table-wrap");
+    const elTbody = document.getElementById("tbody");
+    const elEmpty = document.getElementById("empty");
+    const elCount = document.getElementById("count-label");
+    const elBanner = document.getElementById("set-banner");
+    const elWingBackdrop = document.getElementById("wing-backdrop");
+
+    /* Quarter-Circle Wing Tabs */
+    document.querySelectorAll(".wtab-btn").forEach(btn => {
+      btn.onclick = () => {
+        const wing = btn.dataset.wing;
+        const pane = btn.dataset.pane;
+        const panel = document.getElementById(`wing-${wing}`);
+        panel.querySelectorAll(".wtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        panel.querySelectorAll(".wing-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${pane}`));
+      };
+    });
+
+    /* Dual Quarter-Circle Edge-Hover Controller */
+    const wings = {
+      left: {
+        zone: document.getElementById("zone-left"),
+        handle: document.getElementById("handle-left"),
+        panel: document.getElementById("wing-left"),
+        pinBtn: document.getElementById("pin-left"),
+        closeBtn: document.getElementById("close-left"),
+        badge: document.getElementById("badge-left"),
+        pinned: false,
+        open: false,
+        timer: null
+      },
+      right: {
+        zone: document.getElementById("zone-right"),
+        handle: document.getElementById("handle-right"),
+        panel: document.getElementById("wing-right"),
+        pinBtn: document.getElementById("pin-right"),
+        closeBtn: document.getElementById("close-right"),
+        badge: document.getElementById("badge-right"),
+        pinned: false,
+        open: false,
+        timer: null
+      }
+    };
+
+    function syncWingBackdrop() {
+      const anyPinned = wings.left.pinned || wings.right.pinned;
+      const isNarrow = window.innerWidth < 768;
+      elWingBackdrop.classList.toggle("show", anyPinned && isNarrow);
+    }
+
+    function setWingOpen(side, isOpen) {
+      const w = wings[side];
+      clearTimeout(w.timer);
+      w.open = isOpen;
+      w.panel.classList.toggle("open", isOpen);
+      w.handle.classList.toggle("wing-shown", isOpen);
+      w.handle.setAttribute("aria-expanded", String(isOpen));
+      syncWingBackdrop();
+    }
+
+    function closeWing(side) {
+      hideHoverPopover();
+      const w = wings[side];
+      w.pinned = false;
+      w.pinBtn.classList.remove("pinned");
+      w.pinBtn.setAttribute("aria-pressed", "false");
+      setWingOpen(side, false);
+    }
+
+    function scheduleWingClose(side) {
+      const w = wings[side];
+      if (w.pinned) return;
+      clearTimeout(w.timer);
+      w.timer = setTimeout(() => {
+        if (!w.pinned) setWingOpen(side, false);
+      }, 180);
+    }
+
+    ["left", "right"].forEach(side => {
+      const w = wings[side];
+      const other = side === "left" ? "right" : "left";
+
+      const onEnter = () => {
+        clearTimeout(w.timer);
+        if (!w.open) setWingOpen(side, true);
+      };
+      const onLeave = () => scheduleWingClose(side);
+
+      w.zone.addEventListener("mouseenter", onEnter);
+      w.zone.addEventListener("mouseleave", onLeave);
+      w.handle.addEventListener("mouseenter", onEnter);
+      w.handle.addEventListener("mouseleave", onLeave);
+      w.panel.addEventListener("mouseenter", onEnter);
+      w.panel.addEventListener("mouseleave", onLeave);
+
+      w.handle.addEventListener("click", () => {
+        if (window.innerWidth < 768 && wings[other].open) closeWing(other);
+        const nextPin = !(w.open && w.pinned);
+        w.pinned = nextPin;
+        w.pinBtn.classList.toggle("pinned", nextPin);
+        w.pinBtn.setAttribute("aria-pressed", String(nextPin));
+        setWingOpen(side, nextPin);
+      });
+
+      w.pinBtn.addEventListener("click", () => {
+        w.pinned = !w.pinned;
+        w.pinBtn.classList.toggle("pinned", w.pinned);
+        w.pinBtn.setAttribute("aria-pressed", String(w.pinned));
+        if (w.pinned) setWingOpen(side, true);
+        syncWingBackdrop();
+      });
+
+      w.closeBtn.addEventListener("click", () => closeWing(side));
+    });
+
+    elWingBackdrop.onclick = () => { closeWing("left"); closeWing("right"); };
+
+    /* Trait Modal */
+    const elTraitModal = document.getElementById("trait-modal");
+    const elTmTitle = document.getElementById("tm-title");
+    const elTmRange = document.getElementById("tm-range");
+    const elTmBody = document.getElementById("tm-body");
+    const elTmClose = document.getElementById("tm-close");
+
+    function openTraitModal(name, currentLv) {
+      hideHoverPopover();
+      const levels = TRAIT_LEVELS[name];
+      if (!levels || !levels.length) return;
+      elTmTitle.textContent = name;
+      elTmRange.textContent = `Lv.${levels[0].lv} ~ Lv.${levels[levels.length - 1].lv}`;
+      const targetLv = currentLv ? Number(currentLv) : null;
+      elTmBody.innerHTML = levels.map(item => {
+        const isCurrent = targetLv === item.lv;
+        return `
+          <div class="trait-lv-row${isCurrent ? " is-current" : ""}">
+            <span class="trait-lv-badge">Lv.${item.lv}</span>
+            <span class="trait-lv-desc">${item.effect}${isCurrent ? '<span class="trait-lv-current-pill">当前</span>' : ""}</span>
+          </div>
+        `;
+      }).join("");
+      elTraitModal.hidden = false;
+      elTmClose.focus();
+      const activeRow = elTmBody.querySelector(".trait-lv-row.is-current");
+      if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
+    }
+    function closeTraitModal() { elTraitModal.hidden = true; hideHoverPopover(); }
+    elTmClose.onclick = closeTraitModal;
+    elTraitModal.onclick = e => { if (e.target === elTraitModal) closeTraitModal(); };
+
+    /* Slide-Over Relic Inspector */
+    const elInspBackdrop = document.getElementById("inspector-backdrop");
+    const elInspHero = document.getElementById("insp-hero");
+    const elInspCode = document.getElementById("insp-code");
+    const elInspIcon = document.getElementById("insp-icon");
+    const elInspName = document.getElementById("insp-name");
+    const elInspMeta = document.getElementById("insp-meta");
+    const elInspBody = document.getElementById("insp-body");
+    const elInspFooter = document.getElementById("insp-footer");
+    const elInspClose = document.getElementById("insp-close");
+
+    const ELEM_GLOW_MAP = {
+      "雷": "rgba(124, 58, 237, 0.2)", "暗": "rgba(79, 70, 229, 0.2)",
+      "风": "rgba(5, 150, 105, 0.2)",  "火": "rgba(220, 38, 38, 0.18)",
+      "光": "rgba(217, 158, 12, 0.22)", "木": "rgba(22, 163, 74, 0.2)",
+      "水": "rgba(2, 132, 199, 0.2)",  "地": "rgba(194, 65, 12, 0.18)",
+      "冰": "rgba(8, 145, 178, 0.2)"
+    };
+
+    function openInspector(itemId) {
+      hideHoverPopover();
+      const item = ITEMS.find(x => x.id === Number(itemId));
+      if (!item) return;
+      elInspHero.style.setProperty("--insp-glow", ELEM_GLOW_MAP[item.element] || "rgba(56, 163, 241, 0.18)");
+      elInspCode.textContent = `NO.${String(item.id).padStart(3, "0")}`;
+      elInspIcon.innerHTML = renderIcon(item, "lg");
+      elInspName.textContent = item.name;
+      elInspMeta.innerHTML = `
+        <span class="slot-tag">${item.slot || "未知"}</span>
+        ${renderElem(item.element)}
+        ${renderSetPill(item.set, true)}
+      `;
+
+      const setInfo = SETS[item.set];
+      const setSection = (setInfo && item.set !== "无套装效果") ? `
+        <div>
+          <div class="insp-section-title">套装</div>
+          <div class="insp-set-card">
+            <div class="set-banner-head"><span class="set-tag">${item.set}</span></div>
+            <div class="set-bonus-row"><span class="pc-badge">2PC</span><span>${setInfo["2pc"]}</span></div>
+            ${setInfo["4pc"] ? `<div class="set-bonus-row muted"><span class="pc-badge">4PC</span><span>${setInfo["4pc"]}</span></div>` : ""}
+          </div>
+        </div>
+      ` : "";
+
+      elInspBody.innerHTML = `
+        <div>
+          <div class="insp-section-title">主属性</div>
+          <div class="stat-bars">${item.main_stats.map(renderStatBar).join("")}</div>
+        </div>
+        <div>
+          <div class="insp-section-title">词条</div>
+          <div class="traits-list">${item.traits.map(renderTrait).join("")}</div>
+        </div>
+        ${setSection}
+        <div>
+          <div class="insp-section-title">来源</div>
+          <div class="pill-wrap">${renderSources(item.sources)}</div>
+        </div>
+      `;
+
+      elInspFooter.innerHTML = `
+        ${item.set !== "无套装效果" ? `<button type="button" class="insp-action-btn primary" data-insp-set="${item.set}">同套装 · ${item.set}</button>` : ""}
+        <button type="button" class="insp-action-btn" data-insp-slot="${item.slot}">同部位 · ${item.slot}</button>
+      `;
+
+      elInspBackdrop.hidden = false;
+      elInspClose.focus();
+    }
+    function closeInspector() { elInspBackdrop.hidden = true; hideHoverPopover(); }
+    elInspClose.onclick = closeInspector;
+    elInspBackdrop.onclick = e => { if (e.target === elInspBackdrop) closeInspector(); };
+    elInspFooter.onclick = e => {
+      const btnSet = e.target.closest("[data-insp-set]");
+      if (btnSet) { state.set = btnSet.dataset.inspSet; closeInspector(); render(); return; }
+      const btnSlot = e.target.closest("[data-insp-slot]");
+      if (btnSlot) { state.slot = btnSlot.dataset.inspSlot; closeInspector(); render(); }
+    };
+
+    /* Keyboard Shortcuts */
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        hideHoverPopover();
+        if (!elTraitModal.hidden) { closeTraitModal(); return; }
+        if (!elInspBackdrop.hidden) { closeInspector(); return; }
+        if (wings.left.open || wings.right.open) { closeWing("left"); closeWing("right"); return; }
+        if (document.activeElement === elSearch) { elSearch.blur(); return; }
+      }
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA") {
+          e.preventDefault();
+          elSearch.focus();
+        }
+      }
+    });
+
+    /* Reusable Hover Effect Popover (Sets & Traits) */
+    const elHoverPop = document.getElementById("hover-popover");
+    let hoverTarget = null;
+
+    function hideHoverPopover() {
+      hoverTarget = null;
+      elHoverPop.classList.remove("show");
+      elHoverPop.setAttribute("aria-hidden", "true");
+    }
+
+    function positionHoverPopover(target) {
+      const rect = target.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 12;
+      const gap = 10;
+      const popW = elHoverPop.offsetWidth;
+      const popH = elHoverPop.offsetHeight;
+
+      let left = rect.left + rect.width / 2 - popW / 2;
+      let top = rect.top - popH - gap;
+
+      if (top < pad) {
+        const belowTop = rect.bottom + gap;
+        if (belowTop + popH <= vh - pad) {
+          top = belowTop;
+        } else {
+          /* Try placing beside target if tall popover doesn't fit above or below */
+          const rightLeft = rect.right + gap;
+          const leftLeft = rect.left - popW - gap;
+          if (rightLeft + popW <= vw - pad) {
+            left = rightLeft;
+            top = rect.top + rect.height / 2 - popH / 2;
+          } else if (leftLeft >= pad) {
+            left = leftLeft;
+            top = rect.top + rect.height / 2 - popH / 2;
+          } else {
+            top = belowTop;
+          }
+        }
+      }
+
+      left = Math.max(pad, Math.min(left, vw - popW - pad));
+      top = Math.max(pad, Math.min(top, vh - popH - pad));
+      elHoverPop.style.left = `${Math.round(left)}px`;
+      elHoverPop.style.top = `${Math.round(top)}px`;
+    }
+
+    function showSetPopover(target, setName) {
+      const info = SETS[setName];
+      if (!info || setName === "无套装效果") { hideHoverPopover(); return; }
+      elHoverPop.classList.remove("is-wide");
+      elHoverPop.innerHTML = `
+        <div class="hp-head">
+          <span class="hp-title"><span class="star" aria-hidden="true">✦</span><span>${setName}</span></span>
+          <span class="hp-badge">套装</span>
+        </div>
+        <div class="hp-body">
+          <div class="hp-set-row"><span class="pc-badge">2PC</span><span>${info["2pc"]}</span></div>
+          ${info["4pc"] ? `<div class="hp-set-row muted"><span class="pc-badge">4PC</span><span>${info["4pc"]}</span></div>` : ""}
+        </div>
+      `;
+      hoverTarget = target;
+      positionHoverPopover(target);
+      elHoverPop.classList.add("show");
+      elHoverPop.setAttribute("aria-hidden", "false");
+    }
+
+    function showTraitPopover(target, name, currentLv) {
+      const levels = TRAIT_LEVELS[name];
+      if (!levels || !levels.length) { hideHoverPopover(); return; }
+      const targetLv = currentLv ? Number(currentLv) : null;
+      const maxLen = Math.max(...levels.map(x => x.effect.length));
+      const useTwoCol = levels.length >= 10 && maxLen <= 18;
+      elHoverPop.classList.toggle("is-wide", useTwoCol);
+      elHoverPop.innerHTML = `
+        <div class="hp-head">
+          <span class="hp-title"><span class="star" aria-hidden="true">✦</span><span>${name}</span></span>
+          <span class="hp-badge">Lv.${levels[0].lv} ~ Lv.${levels[levels.length - 1].lv}</span>
+        </div>
+        <div class="hp-body">
+          <div class="hp-trait-grid${useTwoCol ? " cols-2" : ""}">
+            ${levels.map(item => {
+              const isCur = targetLv === item.lv;
+              return `<div class="hp-lv-row${isCur ? " is-current" : ""}"><span class="hp-lv-num">Lv.${item.lv}</span><span class="hp-lv-text">${item.effect}${isCur ? '<span class="hp-cur-tag">当前</span>' : ""}</span></div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      hoverTarget = target;
+      positionHoverPopover(target);
+      elHoverPop.classList.add("show");
+      elHoverPop.setAttribute("aria-hidden", "false");
+    }
+
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType === "touch") return;
+      const setEl = e.target.closest("[data-hover-set]");
+      if (setEl) {
+        if (hoverTarget !== setEl) showSetPopover(setEl, setEl.dataset.hoverSet);
+        return;
+      }
+      const traitEl = e.target.closest("[data-hover-trait], .trait-stat[data-trait]");
+      if (traitEl) {
+        const tName = traitEl.dataset.hoverTrait || traitEl.dataset.trait;
+        const tLv = traitEl.dataset.hoverLv || traitEl.dataset.lv || "";
+        if (hoverTarget !== traitEl) showTraitPopover(traitEl, tName, tLv);
+      }
+    });
+
+    document.addEventListener("pointerout", e => {
+      if (!hoverTarget) return;
+      if (hoverTarget.contains(e.relatedTarget)) return;
+      if (e.target.closest("[data-hover-set], [data-hover-trait], .trait-stat[data-trait]") === hoverTarget) {
+        hideHoverPopover();
+      }
+    });
+
+    document.addEventListener("scroll", () => { if (hoverTarget) hideHoverPopover(); }, true);
+    window.addEventListener("resize", () => { if (hoverTarget) hideHoverPopover(); });
+
+    /* Click Delegation */
+    document.addEventListener("click", e => {
+      const traitBtn = e.target.closest(".trait-stat[data-trait]");
+      if (traitBtn) {
+        e.stopPropagation();
+        openTraitModal(traitBtn.dataset.trait, traitBtn.dataset.lv);
+        return;
+      }
+      const card = e.target.closest(".card[data-id], tr[data-id]");
+      if (card) openInspector(card.dataset.id);
+    });
+
+    /* Build Tactile Filter Controls */
+    const SLOTS = ["武器", "上装", "下装", "耳环", "戒指"];
+    function buildSlotRail() {
+      const allBtn = `<button type="button" class="slot-btn active" data-slot="">${SLOT_ICONS["全部"]}<span class="slot-line"><span>全部</span><span class="cnt">${ITEMS.length}</span></span></button>`;
+      const rest = SLOTS.map(sl => {
+        const cnt = ITEMS.filter(i => i.slot === sl).length;
+        return `<button type="button" class="slot-btn" data-slot="${sl}">${SLOT_ICONS[sl] || ""}<span class="slot-line"><span>${sl}</span><span class="cnt">${cnt}</span></span></button>`;
+      }).join("");
+      elSlotRail.innerHTML = allBtn + rest;
+      elSlotRail.onclick = e => {
+        const b = e.target.closest(".slot-btn");
+        if (!b) return;
+        const val = b.dataset.slot;
+        state.slot = state.slot === val && val !== "" ? "" : val;
+        render();
+      };
+    }
+
+    function buildSetRibbon() {
+      const rest = Object.keys(SETS).map(s => {
+        const cnt = ITEMS.filter(i => i.set === s).length;
+        const label = s === "无套装效果" ? "无套装" : s;
+        const cls = s === "无套装效果" ? "r-pill is-noset" : "r-pill";
+        const hoverAttr = s === "无套装效果" ? "" : ` data-hover-set="${s}"`;
+        return `<button type="button" class="${cls}" data-set="${s}"${hoverAttr}><span>${label}</span><span class="cnt">${cnt}</span></button>`;
+      }).join("");
+      elSetRibbon.innerHTML = rest;
+      elSetRibbon.onclick = e => {
+        const b = e.target.closest(".r-pill[data-set]");
+        if (!b) return;
+        const val = b.dataset.set;
+        state.set = state.set === val ? "" : val;
+        render();
+      };
+    }
+
+    function buildAttrMatrices() {
+      const elemCounts = {};
+      const coreCounts = {};
+      ITEMS.forEach(i => {
+        i.main_stats.forEach(m => {
+          const name = mainName(m);
+          if (name.endsWith("属性伤害增幅")) {
+            const el = name.replace(/属性伤害增幅$/, "") || "无属性";
+            const key = el === "无" ? "无属性" : el;
+            elemCounts[key] = (elemCounts[key] || 0) + 1;
+          } else {
+            coreCounts[name] = (coreCounts[name] || 0) + 1;
+          }
+        });
+      });
+
+      const elemOrder = ["雷", "火", "暗", "风", "光", "木", "水", "地", "冰", "无属性"];
+      elElemMatrix.innerHTML = elemOrder.filter(el => elemCounts[el]).map(el => `
+        <button type="button" class="elem-medallion" data-elem="${el}">
+          <span class="gem" aria-hidden="true"></span>
+          <span>${el}</span>
+          <span class="cnt">${elemCounts[el]}</span>
+        </button>
+      `).join("");
+      elElemMatrix.onclick = e => {
+        const b = e.target.closest(".elem-medallion");
+        if (!b) return;
+        const val = b.dataset.elem;
+        state.elem = state.elem === val ? "" : val;
+        render();
+      };
+
+      const sortedCores = Object.entries(coreCounts).sort((a, b) => b[1] - a[1]);
+      elMainMatrix.innerHTML = sortedCores.map(([name, cnt]) => `
+        <button type="button" class="r-pill" data-main="${name}"><span>${name}</span><span class="cnt">${cnt}</span></button>
+      `).join("");
+      elMainMatrix.onclick = e => {
+        const b = e.target.closest(".r-pill[data-main]");
+        if (!b) return;
+        const val = b.dataset.main;
+        state.main = state.main === val ? "" : val;
+        render();
+      };
+    }
+
+    function buildTraitMatrix() {
+      const traits = {};
+      ITEMS.forEach(i => i.traits.forEach(t => {
+        const n = traitName(t);
+        traits[n] = (traits[n] || 0) + 1;
+      }));
+      const sortedTraits = Object.entries(traits).sort((a, b) => b[1] - a[1]);
+      elChips.innerHTML = sortedTraits.map(([n, cnt]) => `
+        <button type="button" class="r-pill chip" data-chip="${n}" data-hover-trait="${n}"><span>${n}</span><span class="cnt">${cnt}</span></button>
+      `).join("");
+      elChips.onclick = e => {
+        const b = e.target.closest(".chip[data-chip]");
+        if (!b) return;
+        const n = b.dataset.chip;
+        if (state.chips.has(n)) state.chips.delete(n); else state.chips.add(n);
+        render();
+      };
+    }
+
+    function buildSourceMatrix() {
+      const dungeons = [
+        "苍雷之卫", "烈炎之佑", "长风之护", "厚岩之盾",
+        "常青之庇", "湍流之守", "严寒之屏", "丘薮之陲",
+        "日月之捍", "急炽之御"
+      ];
+      const dungeonBtns = dungeons.map(d => {
+        const cnt = ITEMS.filter(i => i.sources.some(s => s.includes(d))).length;
+        return `<button type="button" class="r-pill" data-source="${d}"><span>${d}</span><span class="cnt">${cnt}</span></button>`;
+      }).join("");
+
+      elSourceMatrix.innerHTML = dungeonBtns;
+
+      elSourceMatrix.onclick = e => {
+        const b = e.target.closest(".r-pill[data-source]");
+        if (!b) return;
+        const val = b.dataset.source;
+        state.source = state.source === val ? "" : val;
+        render();
+      };
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return ITEMS.filter(i => {
+        if (state.set && i.set !== state.set) return false;
+        if (state.slot && i.slot !== state.slot) return false;
+        if (state.elem) {
+          const targetMain = `${state.elem}属性伤害增幅`;
+          if (!i.main_stats.some(m => mainName(m) === targetMain)) return false;
+        }
+        if (state.main && !i.main_stats.some(m => mainName(m) === state.main)) return false;
+        if (state.source && !i.sources.some(s => s.includes(state.source))) return false;
+        for (const ch of state.chips) if (!i.traits.some(t => traitName(t) === ch)) return false;
+        if (q) {
+          const hay = [i.name, i.set, i.slot, i.element, ...i.main_stats, ...i.traits, ...i.sources].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function syncControlsAndPills() {
+      const hasSearch = state.search.length > 0;
+      elSearchBox.classList.toggle("has-value", hasSearch);
+      elSearchClear.classList.toggle("show", hasSearch);
+
+      elSlotRail.querySelectorAll(".slot-btn").forEach(b => b.classList.toggle("active", b.dataset.slot === state.slot));
+      elSetRibbon.querySelectorAll(".r-pill[data-set]").forEach(b => b.classList.toggle("active", b.dataset.set === state.set));
+      elElemMatrix.querySelectorAll(".elem-medallion").forEach(b => b.classList.toggle("active", b.dataset.elem === state.elem));
+      elMainMatrix.querySelectorAll(".r-pill[data-main]").forEach(b => b.classList.toggle("active", b.dataset.main === state.main));
+      elChips.querySelectorAll(".chip[data-chip]").forEach(b => b.classList.toggle("active", state.chips.has(b.dataset.chip)));
+      document.querySelectorAll(".r-pill[data-source]").forEach(b => b.classList.toggle("active", b.dataset.source === state.source));
+
+      /* Tab active dots */
+      document.getElementById("dot-slot").classList.toggle("show", Boolean(state.slot));
+      document.getElementById("dot-set").classList.toggle("show", Boolean(state.set));
+      document.getElementById("dot-source").classList.toggle("show", Boolean(state.source));
+      document.getElementById("dot-elem").classList.toggle("show", Boolean(state.elem));
+      document.getElementById("dot-main").classList.toggle("show", Boolean(state.main));
+      document.getElementById("dot-trait").classList.toggle("show", state.chips.size > 0);
+
+      /* Quarter-circle handle active badges */
+      const leftCnt = (state.slot ? 1 : 0) + (state.set ? 1 : 0) + (state.source ? 1 : 0);
+      const rightCnt = (state.elem ? 1 : 0) + (state.main ? 1 : 0) + state.chips.size;
+
+      wings.left.badge.textContent = leftCnt;
+      wings.left.badge.classList.toggle("show", leftCnt > 0);
+      wings.left.handle.classList.toggle("has-active", leftCnt > 0);
+
+      wings.right.badge.textContent = rightCnt;
+      wings.right.badge.classList.toggle("show", rightCnt > 0);
+      wings.right.handle.classList.toggle("has-active", rightCnt > 0);
+
+      /* Active Filter Chips */
+      const pills = [];
+      if (state.search.trim()) pills.push({ type: "search", key: "搜索", val: state.search.trim() });
+      if (state.slot) pills.push({ type: "slot", key: "部位", val: state.slot });
+      if (state.set) pills.push({ type: "set", key: "套装", val: state.set === "无套装效果" ? "无套装" : state.set });
+      if (state.elem) pills.push({ type: "elem", key: "元素", val: state.elem });
+      if (state.main) pills.push({ type: "main", key: "主属性", val: state.main });
+      state.chips.forEach(ch => pills.push({ type: "chip", key: "词条", val: ch }));
+      if (state.source) {
+        const shortSrc = state.source === "日常委托-武器获取" ? "日常委托掉落" : state.source;
+        pills.push({ type: "source", key: "来源", val: shortSrc });
+      }
+
+      elActiveStrip.classList.toggle("show", pills.length > 0);
+      elActivePills.innerHTML = pills.map(p => {
+        const hoverAttr = p.type === "set" && state.set !== "无套装效果"
+          ? ` data-hover-set="${state.set}"`
+          : p.type === "chip"
+            ? ` data-hover-trait="${p.val}"`
+            : "";
+        return `
+        <button type="button" class="active-pill" data-rm-type="${p.type}" data-rm-val="${p.val}"${hoverAttr}>
+          <span class="ap-key">${p.key}</span>
+          <span>${p.val}</span>
+          <span class="ap-x" aria-hidden="true">×</span>
+        </button>
+      `;
+      }).join("");
+    }
+
+    elActivePills.onclick = e => {
+      const btn = e.target.closest(".active-pill");
+      if (!btn) return;
+      const { rmType, rmVal } = btn.dataset;
+      if (rmType === "search") { state.search = ""; elSearch.value = ""; }
+      else if (rmType === "slot") state.slot = "";
+      else if (rmType === "set") state.set = "";
+      else if (rmType === "elem") state.elem = "";
+      else if (rmType === "main") state.main = "";
+      else if (rmType === "source") state.source = "";
+      else if (rmType === "chip") state.chips.delete(rmVal);
+      render();
+    };
+
+    function render() {
+      syncControlsAndPills();
+      const list = getFiltered();
+      elCount.textContent = `${list.length}/${ITEMS.length}`;
+
+      if (state.set && SETS[state.set] && state.set !== "无套装效果") {
+        elBanner.classList.add("show");
+        document.getElementById("sb-name").textContent = state.set;
+        document.getElementById("sb-2pc").innerHTML = `<span class="pc-badge">2PC</span><span>${SETS[state.set]["2pc"]}</span>`;
+        document.getElementById("sb-4pc").innerHTML = SETS[state.set]["4pc"] ? `<span class="pc-badge">4PC</span><span>${SETS[state.set]["4pc"]}</span>` : "";
+      } else {
+        elBanner.classList.remove("show");
+      }
+
+      if (!list.length) {
+        elCards.classList.add("hide");
+        elTableWrap.classList.remove("show");
+        elEmpty.classList.add("show");
+        return;
+      }
+      elEmpty.classList.remove("show");
+
+      if (state.view === "grid") {
+        elCards.classList.remove("hide");
+        elTableWrap.classList.remove("show");
+        elCards.innerHTML = list.map(i => `
+          <article class="card" data-id="${i.id}" data-elem="${i.element || "无"}">
+            <span class="corner-br tl" aria-hidden="true"></span>
+            <span class="corner-br tr" aria-hidden="true"></span>
+            <span class="corner-br bl" aria-hidden="true"></span>
+            <span class="corner-br br" aria-hidden="true"></span>
+            <div class="card-body">
+              <div class="card-top">
+                <div class="card-head">
+                  ${renderIcon(i, "md")}
+                  <div class="card-title-wrap">
+                    <h2 class="item-name">${i.name}</h2>
+                    <div class="item-meta">
+                      <span class="slot-tag">${i.slot || "未知"}</span>
+                      ${renderElem(i.element)}
+                    </div>
+                  </div>
+                </div>
+                ${renderSetPill(i.set, true)}
+              </div>
+              <div class="stat-bars">${i.main_stats.map(renderStatBar).join("")}</div>
+              <div class="traits-list">${i.traits.map(renderTrait).join("")}</div>
+            </div>
+            <div class="sources">${renderSources(i.sources)}</div>
+          </article>
+        `).join("");
+      } else {
+        elCards.classList.add("hide");
+        elTableWrap.classList.add("show");
+        elTbody.innerHTML = list.map(i => `
+          <tr data-id="${i.id}">
+            <td class="td-name">
+              <div class="td-name-inner">
+                ${renderIcon(i, "sm")}
+                <span>${i.name}</span>
+              </div>
+            </td>
+            <td style="white-space:nowrap;"><div class="td-stack"><span class="slot-tag">${i.slot || "未知"}</span>${renderElem(i.element)}</div></td>
+            <td><div class="td-stack">${i.main_stats.map(renderMainStat).join("")}</div></td>
+            <td><div class="td-stack">${i.traits.map(renderTrait).join("")}</div></td>
+            <td>${renderSetPill(i.set, true)}</td>
+            <td><div class="td-stack">${renderSources(i.sources)}</div></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function resetAll() {
+      state.search = ""; state.set = ""; state.slot = ""; state.elem = ""; state.main = ""; state.source = "";
+      state.chips.clear();
+      elSearch.value = "";
+      render();
+    }
+
+    elSearch.oninput = e => { state.search = e.target.value; render(); };
+    elSearchClear.onclick = () => { state.search = ""; elSearch.value = ""; elSearch.focus(); render(); };
+    elReset.onclick = resetAll;
+    elEmptyReset.onclick = resetAll;
+
+    document.getElementById("btn-grid").onclick = () => {
+      state.view = "grid";
+      document.getElementById("btn-grid").classList.add("active");
+      document.getElementById("btn-table").classList.remove("active");
+      render();
+    };
+    document.getElementById("btn-table").onclick = () => {
+      state.view = "table";
+      document.getElementById("btn-table").classList.add("active");
+      document.getElementById("btn-grid").classList.remove("active");
+      render();
+    };
+    document.getElementById("btn-csv").onclick = () => {
+      const list = getFiltered();
+      const header = ["名称", "部位", "元素", "主属性", "词条属性", "套装", "来源"];
+      const rows = list.map(i => [i.name, i.slot || "", i.element || "", i.main_stats.join(" | "), i.traits.join(" | "), i.set, i.sources.join(" | ")]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob(["\uFEFF" + header.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "five_star_equipment.csv";
+      a.click();
+    };
+
+    buildSlotRail();
+    buildSetRibbon();
+    buildAttrMatrices();
+    buildTraitMatrix();
+    buildSourceMatrix();
+    render();
+  </script>
+</body>
+</html>
