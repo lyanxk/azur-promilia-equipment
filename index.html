@@ -2223,7 +2223,7 @@
         if (state.set && i.set !== state.set) return false;
         if (state.slot && i.slot !== state.slot) return false;
         if (state.elem) {
-          const targetMain = `${state.elem}属性伤害增幅`;
+          const targetMain = state.elem === "无属性" ? "无属性伤害增幅" : `${state.elem}属性伤害增幅`;
           if (!i.main_stats.some(m => mainName(m) === targetMain)) return false;
         }
         if (state.main && !i.main_stats.some(m => mainName(m) === state.main)) return false;
